@@ -1,0 +1,180 @@
+<core:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core">
+
+    <VBox class="srtFilterContainer">
+
+        <!-- HEADER -->
+        <HBox
+            width="100%"
+            justifyContent="SpaceBetween"
+            alignItems="Center"
+            class="sapUiTinyMarginBottom">
+
+            <HBox alignItems="Center">
+                <core:Icon
+                    src="sap-icon://filter"
+                    size="1.4rem"
+                    class="srtSectionIcon" />
+
+                <Title
+                    text="Selection Criteria"
+                    level="H3" 
+                    class="srtSectionTitle"/>
+            </HBox>
+
+            <HBox
+                alignItems="Center"
+                wrap="Wrap">
+                <Button
+    text="Process Log"
+    type="Transparent"
+    press="onProcessLogPress"
+/>
+
+                <CheckBox
+                    text="Copy Again"
+                    selected="{wizard>/copyAgain}"
+                    enabled="{wizard>/copyAgainEnabled}"
+                    class="sapUiTinyMarginEnd" />
+
+                <CheckBox
+                    text="Copy Loss"
+                    selected="{wizard>/copyLoss}"
+                    class="sapUiTinyMarginEnd" />
+
+                <CheckBox
+                    text="Copy Account"
+                    selected="{wizard>/copyAccount}"
+                    class="sapUiTinyMarginEnd" />
+
+                <CheckBox
+                    text="Copy RIP"
+                    selected="{wizard>/copyRip}"
+                    class="sapUiTinyMarginEnd" />
+
+                <CheckBox
+                    text="Copy TCR"
+                    selected="{wizard>/copyTcr}" />
+                <Button
+                    icon="sap-icon://delete"
+                    class="sapUiSmallMarginBegin" 
+                    press="onDelete"/>
+
+            </HBox>
+
+        </HBox>
+
+
+        <!-- FILTERS -->
+        <HBox 
+            wrap="Wrap" 
+            alignItems="End" 
+            class="srtFilterRow" 
+            justifyContent="Start">
+
+            <!-- Treaty Number -->
+            <VBox class="srtFilterField"> 
+                <Label text="Treaty Number" /> 
+
+                <MultiInput submit="onTreatyGo" 
+                    id="treatyInput" 
+                    placeholder="Enter Treaty Number" 
+                    showValueHelp="true" 
+                    valueHelpRequest="onTtyValueHelp" /> 
+            </VBox> 
+
+
+            <!-- Period Start Date -->
+            <VBox class="srtFilterField"> 
+                <Label text="Period Start Date" /> 
+
+                <DatePicker 
+                    id="treatyPeriodStartDate" 
+                    value="{wizard>/treatyPeriodStartDate}" 
+                    valueFormat="yyyy-MM-dd" 
+                    displayFormat="dd.MM.yyyy" 
+                    placeholder="Select Date" /> 
+            </VBox> 
+
+
+            <!-- Line of Business -->
+            <VBox class="srtFilterField"> 
+                <Label text="Line of Business" /> 
+
+                <Input submit="onTreatyGo" 
+                    id="treatyLineOfBusiness" 
+                    value="{wizard>/treatyLineOfBusiness}" 
+                    placeholder="Enter Line of Business" /> 
+            </VBox> 
+
+
+            <!-- Class of Business -->
+            <VBox class="srtFilterField"> 
+                <Label text="Class of Business" /> 
+
+                <Input submit="onTreatyGo" 
+                    id="treatyClassOfBusiness" 
+                    value="{wizard>/treatyClassOfBusiness}" 
+                    placeholder="Enter Class of Business" /> 
+            </VBox> 
+
+
+            <!-- Process Ref ID -->
+            <VBox class="srtFilterField"> 
+                <Label text="Process Ref ID" /> 
+
+                <Input submit="onTreatyGo" 
+                    id="treatyProcessRefIdInput" 
+                    value="{wizard>/treatyProcessRefId}" 
+                    placeholder="Enter Process Ref ID" /> 
+            </VBox> 
+
+
+            <!-- Area -->
+            <VBox class="srtFilterField"> 
+                <Label text="Area" /> 
+
+                <Input submit="onTreatyGo" 
+                    id="treatyArea" 
+                    value="{wizard>/treatyArea}" 
+                    placeholder="Enter Area" /> 
+            </VBox> 
+
+
+            <!-- Created By -->
+            <VBox class="srtFilterField"> 
+                <Label text="Created By" /> 
+
+                <Input submit="onTreatyGo" 
+                    id="treatyCreatedBy" 
+                    value="{wizard>/treatyCreatedBy}" 
+                    placeholder="Enter Created By" /> 
+            </VBox> 
+
+
+            <!-- Creation Date -->
+            <VBox class="srtFilterField"> 
+                <Label text="Creation Date" /> 
+
+                <DatePicker 
+                    id="treatyCreationDate" 
+                    value="{wizard>/treatyCreationDate}" 
+                    valueFormat="yyyy-MM-dd" 
+                    displayFormat="dd.MM.yyyy" 
+                    placeholder="Select Date" /> 
+            </VBox> 
+
+
+            <!-- Search -->
+            <Button 
+                text="Go" 
+                type="Emphasized" 
+                class="srtFilterGoButton"
+                press="onTreatyGo" /> 
+
+        </HBox> 
+
+    </VBox> 
+
+</core:FragmentDefinition>

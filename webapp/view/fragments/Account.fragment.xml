@@ -1,0 +1,218 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <VBox class="srtFilterContainer">
+        <!-- HEADER -->
+        <HBox
+            class="srtSectionTitleRow"
+            alignItems="Center"
+            justifyContent="SpaceBetween"
+            width="100%"
+        >
+            <HBox alignItems="Center">
+                <core:Icon
+                    src="sap-icon://filter"
+                    size="1.4rem"
+                    class="srtSectionIcon"
+                />
+
+                <Title
+                    text="Selection Criteria"
+                    level="H3"
+                    class="srtSectionTitle"
+                />
+            </HBox>
+            <HBox alignItems="Center">
+                <Button
+                    text="Process Log"
+                    type="Transparent"
+                    press="onProcessLogPress"
+                />
+                <Button
+                    id="accountCopywith"
+                    text="Copy with Treaty"
+                    type="Transparent"
+                    press="onAccountCopyWithOpen"
+                />
+
+                <CheckBox
+                    id="accountCopyLoss"
+                    text="Copy Loss"
+                    selected="{wizard>/copyLoss}"
+                />
+                <CheckBox
+                    id="accountCopyAgain"
+                    text="Copy Again"
+                    selected="{wizard>/copyAgain}"
+                    enabled="{wizard>/copyAgainEnabled}"
+                />
+            </HBox>
+        </HBox>
+
+        <!-- ROW 1 -->
+        <!-- ROW 1 -->
+<HBox
+    class="srtFilterRow"
+    wrap="NoWrap"
+    alignItems="End"
+>
+    <VBox class="srtFilterField">
+        <Label text="Account Number" />
+        <MultiInput submit="onAccountGo"
+            id="accountNumberInput"
+            placeholder="Enter Account Number"
+            showValueHelp="true"
+            valueHelpRequest="onAccountValHelp"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="FI Posting Date" />
+        <DatePicker
+            id="accountFIPostingDate"
+            value="{wizard>/accountFIPostingDate}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd.MM.yyyy"
+            placeholder="Select Date"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Section Number" />
+        <Input submit="onAccountGo"
+            id="accountSectionNumberInput"
+            value="{wizard>/accountSectionNumber}"
+            placeholder="Enter Section Number"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="UW Year" />
+        <Input submit="onAccountGo"
+            id="accountUWYearInput"
+            value="{wizard>/accountUWYear}"
+            placeholder="Enter UW Year"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Line of Business" />
+        <Input submit="onAccountGo"
+            id="accountLineOfBusinessInput"
+            value="{wizard>/accountLineOfBusiness}"
+            placeholder="Enter Line of Business"
+        />
+    </VBox>
+</HBox>
+
+
+<!-- GAP -->
+<VBox height="0.75rem" />
+
+
+<!-- ROW 2 -->
+<HBox
+    class="srtFilterRow"
+    wrap="NoWrap"
+    alignItems="End"
+>
+    <VBox class="srtFilterField">
+        <Label text="Class of Business" />
+        <Input submit="onAccountGo"
+            id="accountClassOfBusinessInput"
+            value="{wizard>/accountClassOfBusiness}"
+            placeholder="Enter Class of Business"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Business Type" />
+        <Input submit="onAccountGo"
+            id="accountBusinessTypeInput"
+            value="{wizard>/accountBusinessType}"
+            placeholder="Enter Business Type"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Period Start Date" />
+        <DatePicker
+            id="accountStartPeriodDate"
+            value="{wizard>/accountStartPeriodDate}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd.MM.yyyy"
+            placeholder="Select Date"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Period End Date" />
+        <DatePicker
+            id="accountEndPeriodDate"
+            value="{wizard>/accountEndPeriodDate}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd.MM.yyyy"
+            placeholder="Select Date"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Account Function" />
+        <Input submit="onAccountGo"
+            id="accountFunctionInput"
+            value="{wizard>/accountFunction}"
+            placeholder="Enter Account Function"
+        />
+    </VBox>
+</HBox>
+
+
+<!-- GAP -->
+<VBox height="0.75rem" />
+
+
+<!-- ROW 3 -->
+<HBox
+    class="srtFilterRow"
+    wrap="NoWrap"
+    alignItems="End"
+>
+    <VBox class="srtFilterField">
+        <Label text="Created By" />
+        <Input submit="onAccountGo"
+            id="accountCreatedByInput"
+            value="{wizard>/accountCreatedBy}"
+            placeholder="Enter Created By"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Creation Date" />
+        <DatePicker
+            id="accountCreationDate"
+            value="{wizard>/accountCreationDate}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd.MM.yyyy"
+            placeholder="Select Date"
+        />
+    </VBox>
+
+    <VBox class="srtFilterField">
+        <Label text="Process Ref ID" />
+        <Input submit="onAccountGo"
+            id="accountProcessRefIdInput"
+            value="{wizard>/accountProcessRefId}"
+            placeholder="Enter Process Ref ID"
+        />
+    </VBox>
+
+    <Button
+        text="Go"
+        type="Emphasized"
+        class="srtFilterGoButton"
+        press="onAccountGo"
+    />
+</HBox>
+    </VBox>
+</core:FragmentDefinition>
