@@ -206,42 +206,49 @@ sap.ui.define([
      */
     var RESULT_TABLE_CONFIG = {
         B: {
-            sourceProperty: "bp_external",
-            targetProperty: "TargetBpNum",
-            processProperty: "Process_id",
+            sourceProperty: "partner",          
+            targetProperty: "target_bp_num",    
+            processProperty: "ProcessingId",    
             columns: [
-                { label: "Business Partner", property: "bp_external" },
-                { label: "Process Ref ID", property: "Process_id" },
-                { label: "Target System", property: "destination" },
+                { label: "Business Partner", property: "partner" },
+                { label: "Process Ref ID", property: "ProcessingId" },
+                { label: "Target System", property: "Syst" },
+                { label: "Target Business Partner", property: "target_bp_num" },
                 { label: "BP Type", property: "type" },
-                { label: "External BP Number", property: "bpext" },
-                { label: "Target Business Partner", property: "TargetBpNum" }
+                { label: "BP External", property: "bpext" },
+                { label: "BP Kind", property: "bpkind" },
+                { label: "BP Group", property: "BuGroup" },
+                { label: "Search Term 1", property: "BuSort1" }
             ]
         },
         A: {
-            sourceProperty: "AccountNumber",
-            targetProperty: "CreatedAcc",
-            processProperty: "processingID",
-            columns: [
-                { label: "Account Number", property: "AccountNumber" },
-                { label: "FI Posting Date", property: "FIpostingdate" },
-                { label: "Section Number", property: "SectionNumber" },
-                { label: "UW Year", property: "UWyear" },
-                { label: "Line of Business", property: "Lineofbusiness" },
-                { label: "Class of Business", property: "Classofbusiness" },
-                { label: "Business Type", property: "Businesstype" },
-                { label: "Period Start Date", property: "Startofaccperiod" },
-                { label: "Period End Date", property: "Endofaccperiod" },
-                { label: "Account Function", property: "AccFunction" },
-                { label: "Created By", property: "CreatedBy" },
-                { label: "Creation Date", property: "CreationDate" },
-                { label: "Process Ref ID", property: "processingID" },
-                { label: "Target Account Number", property: "CreatedAcc" }
-            ]
-        },
+    sourceProperty: "AccountNumber",
+    targetProperty: "CreatedAcc",
+    processProperty: "processingID",
+    columns: [
+        { label: "Account Number",         property: "AccountNumber" },
+        { label: "Treaty Number",          property: "TreatyNumber" },
+        { label: "Posting No",             property: "PostingNo" },
+        { label: "FI Posting Date",        property: "FIpostingdate" },
+        { label: "Section Number",         property: "SectionNumber" },
+        { label: "UW Year",                property: "UWyear" },
+        { label: "Line of Business",       property: "Lineofbusiness" },
+        { label: "Class of Business",      property: "Classofbusiness" },
+        { label: "Business Type",          property: "Businesstype" },
+        { label: "Period Start Date",      property: "Startofaccperiod" },
+        { label: "Period End Date",        property: "Endofaccperiod" },
+        { label: "Account Function",       property: "AccFunction" },
+        { label: "Created By",             property: "CreatedBy" },
+        { label: "Creation Date",          property: "CreationDate" },
+        { label: "Process Ref ID",         property: "processingID" },
+        { label: "Target System",          property: "syst" },
+        { label: "Target Account Number",  property: "CreatedAcc" },
+        { label: "Target Treaty",          property: "Targettreaty" }
+    ]
+},
         RIP: {
             sourceProperty: "RIPNumber",
-            targetProperty: "CreatedRIP",
+            targetProperty: "CreatedObject",
             processProperty: "ProcessingID",
             columns: [
                 { label: "RIP Number", property: "RIPNumber" },
@@ -249,27 +256,30 @@ sap.ui.define([
                 { label: "Cedent", property: "Cedent" },
                 { label: "Process Ref ID", property: "ProcessingID" },
                 { label: "Target System", property: "Syst" },
-                { label: "Target RIP", property: "CreatedRIP" },
+                { label: "Target RIP", property: "CreatedObject" },
                 { label: "Created By", property: "CreatedBy" },
                 { label: "Creation Date", property: "Createdon" }
             ]
         },
         T: {
-            sourceProperty: "vtgnr",
-            targetProperty: "CreatedTreaty",
-            processProperty: "processingID",
-            columns: [
-                { label: "Treaty Number", property: "vtgnr" },
-                { label: "Period Start Date", property: "PeriodStartDate" },
-                { label: "Process Ref ID", property: "processingID" },
-                { label: "Target System", property: "syst" },
-                { label: "Target Treaty Number", property: "CreatedTreaty" },
-                { label: "Line of Business", property: "LineOfBusiness" },
-                { label: "Class of Business", property: "ClassOfBusiness" },
-                { label: "Business Type", property: "BusinessTypeNumber" },
-                { label: "Area", property: "Area" }
-            ]
-        },
+    sourceProperty: "TreatyNumber",        
+    targetProperty: "CreatedTreaty",
+    processProperty: "processingID",
+    columns: [
+        { label: "Treaty Number",        property: "TreatyNumber" },
+        { label: "Period Start Date",    property: "PeriodStartDate" },
+        { label: "Section Number",       property: "SectionNumber" },
+        { label: "Process Ref ID",       property: "processingID" },
+        { label: "Target System",        property: "syst" },
+        { label: "Target Treaty Number", property: "CreatedTreaty" },
+        { label: "Line of Business",     property: "LineOfBusiness" },
+        { label: "Class of Business",    property: "ClassOfBusiness" },
+        { label: "Business Type",        property: "BusinessTypeNumber" },
+        { label: "Area",                 property: "Area" },
+        { label: "Created By",           property: "CreatedBy" },
+        { label: "Creation Date",        property: "CreationDate" }
+    ]
+},
         L: {
             sourceProperty: "schadnr",
             targetProperty: "target_number",
@@ -648,10 +658,14 @@ sap.ui.define([
 
             oTable.setModel(oModel, "result");
 
+            var mParams = oModel.isA("sap.ui.model.odata.v4.ODataModel")
+                ? { $count: true }
+                : { countMode: "Inline" };
+
             oTable.bindRows({
                 path: "result>" + sPath,
                 filters: aFilters,
-                parameters: { countMode: "Inline" }
+                parameters: mParams
             });
         },
 
@@ -667,9 +681,12 @@ sap.ui.define([
 
             return new Promise(function (resolve) {
                 oBinding.attachEventOnce("dataReceived", resolve);
-                oBinding.refresh(true);
+                if (oBinding.getModel().isA("sap.ui.model.odata.v4.ODataModel")) {
+                    oBinding.refresh();
+                } else {
+                    oBinding.refresh(true);
+                }
             }).then(function () {
-                // fresh data -> old selection / copy flags are stale
                 oTable.clearSelection();
                 this._resetSelectionState();
             }.bind(this));
@@ -891,62 +908,92 @@ sap.ui.define([
          */
         _waitForExecution: function (sGroupId, aKeys, sProcessId) {
 
-            var oConfig = this._getResultTableConfig(sGroupId);
-            var oBinding = this._oResultTable && this._oResultTable.getBinding("rows");
+    var oConfig = this._getResultTableConfig(sGroupId);
+    var oBinding = this._oResultTable && this._oResultTable.getBinding("rows");
 
-            if (!oConfig || !oBinding) {
-                return Promise.resolve(false);
-            }
+    if (!oConfig || !oBinding) {
+        return Promise.resolve(false);
+    }
 
-            var oModel = oBinding.getModel();
-            var sPath = oBinding.getPath();
-            var sSource = oConfig.sourceProperty;
-            var sProcess = oConfig.processProperty;
-            var iStart = Date.now();
+    var oModel = oBinding.getModel();
+    var bV4 = oModel.isA("sap.ui.model.odata.v4.ODataModel");
+    var sPath = oBinding.getPath();
+    var sSource = oConfig.sourceProperty;
+    var sProcess = oConfig.processProperty;
+    var iStart = Date.now();
 
-            var oKeyFilter = new Filter({
-                filters: aKeys.map(function (sKey) {
-                    return new Filter(sSource, FilterOperator.EQ, sKey);
-                }),
-                and: false
+    var oKeyFilter = new Filter({
+        filters: aKeys.map(function (sKey) {
+            return new Filter(sSource, FilterOperator.EQ, sKey);
+        }),
+        and: false
+    });
+
+    // Reads only the 2 needed columns and always resolves to a plain array of rows
+    var fnReadRows = function () {
+
+        if (bV4) {
+            // V4 models have no read(): use a separate list binding for each poll
+            var oListBinding = oModel.bindList(sPath, null, null, [oKeyFilter], {
+                $select: sSource + "," + sProcess,
+                $$ownRequest: true,
+                $$groupId: "$direct"
             });
 
-            return new Promise(function (resolve, reject) {
+            return oListBinding.requestContexts(0, 500).then(function (aContexts) {
+                var aRows = aContexts.map(function (oContext) {
+                    return oContext.getObject();
+                });
+                oListBinding.destroy();
+                return aRows;
+            }).catch(function (oError) {
+                oListBinding.destroy();
+                throw oError;
+            });
+        }
 
-                var poll = function () {
+        return new Promise(function (resolve, reject) {
+            oModel.read(sPath, {
+                filters: [oKeyFilter],
+                urlParameters: { "$select": sSource + "," + sProcess },
+                success: function (oData) { resolve(oData.results || []); },
+                error: reject
+            });
+        });
+    };
 
-                    if (this._bDestroyed) {
-                        resolve(false);
-                        return;
-                    }
+    return new Promise(function (resolve, reject) {
 
-                    oModel.read(sPath, {
-                        filters: [oKeyFilter],
-                        urlParameters: { "$select": sSource + "," + sProcess },
-                        success: function (oData) {
+        var poll = function () {
 
-                            var bDone = aKeys.every(function (sKey) {
-                                return oData.results.some(function (oRow) {
-                                    return String(oRow[sSource]).trim() === sKey &&
-                                        String(oRow[sProcess] || "").trim() === sProcessId;
-                                });
-                            });
+            if (this._bDestroyed) {
+                resolve(false);
+                return;
+            }
 
-                            if (bDone || Date.now() - iStart >= EXEC_POLL_TIMEOUT_MS) {
-                                resolve(bDone);
-                            } else {
-                                setTimeout(poll, EXEC_POLL_INTERVAL_MS);
-                            }
-                        },
-                        error: reject
+            fnReadRows().then(function (aRows) {
+
+                var bDone = aKeys.every(function (sKey) {
+                    return aRows.some(function (oRow) {
+                        return String(oRow[sSource]).trim() === sKey &&
+                            String(oRow[sProcess] || "").trim() === sProcessId;
                     });
+                });
 
-                }.bind(this);
+                if (bDone || Date.now() - iStart >= EXEC_POLL_TIMEOUT_MS) {
+                    resolve(bDone);
+                } else {
+                    setTimeout(poll, EXEC_POLL_INTERVAL_MS);
+                }
 
-                poll();
+            }).catch(reject);
 
-            }.bind(this));
-        },
+        }.bind(this);
+
+        poll();
+
+    }.bind(this));
+},
 
         onSaveAsVariant: function () {
             MessageToast.show("Variant saved.");
@@ -1117,17 +1164,19 @@ sap.ui.define([
         },
 
         onBPGo: function () {
-
             var oWizard = this._getWizardModel();
             var aFilters = [];
 
-            this._addEqFilter(aFilters, "bp_external", oWizard.getProperty("/businessPartner"));
-            this._addEqFilter(aFilters, "Process_id", oWizard.getProperty("/processRefId"));
-            this._addEqFilter(aFilters, "destination", oWizard.getProperty("/targetSystem"));
+            this._addEqFilter(aFilters, "partner", oWizard.getProperty("/businessPartner"));
+            this._addEqFilter(aFilters, "bpext", oWizard.getProperty("/bpExternal"));
+            this._addEqFilter(aFilters, "ProcessingId", oWizard.getProperty("/processRefId"));
+            this._addEqFilter(aFilters, "Syst", oWizard.getProperty("/targetSystem"));
+            this._addEqFilter(aFilters, "target_bp_num", oWizard.getProperty("/targetBpNum"));
+            this._addEqFilter(aFilters, "type", oWizard.getProperty("/bpType"));
 
             this._runGo({
-                model: "ZRI_S_BUSINESS_PARTNER",
-                path: "/ZRI_C_BUSINESS_PARTNER",
+                model: "zui_srt_bu_par",
+                path: "/Bp",
                 label: "Business Partner",
                 filters: aFilters
             });
@@ -1151,8 +1200,8 @@ sap.ui.define([
             this._addEqFilter(aFilters, "syst", oWizard.getProperty("/treatyTargetSystem"));
 
             this._runGo({
-                model: "ZRI_S_TTY_DATA",
-                path: "/Treaty",
+                model: "zui_srt_treaty",
+                path: "/ZRI_C_SRT_TREATY",
                 label: "Treaty",
                 filters: aFilters
             });
@@ -1160,54 +1209,56 @@ sap.ui.define([
 
         onAccountGo: function () {
 
-            var oWizard = this._getWizardModel();
-            var aFilters = [];
+    var oWizard = this._getWizardModel();
+    var aFilters = [];
 
-            var fAcc = this._getTokenFilter("accountNumberInput", "AccountNumber");
-            if (fAcc) { aFilters.push(fAcc); }
+    var fAcc = this._getTokenFilter("accountNumberInput", "AccountNumber");
+    if (fAcc) { aFilters.push(fAcc); }
 
-            this._addDateFilter(aFilters, "FIpostingdate", oWizard.getProperty("/accountFIPostingDate"));
-            this._addEqFilter(aFilters, "SectionNumber", oWizard.getProperty("/accountSectionNumber"), true);
-            this._addEqFilter(aFilters, "UWyear", oWizard.getProperty("/accountUWYear"));
-            this._addEqFilter(aFilters, "Lineofbusiness", oWizard.getProperty("/accountLineOfBusiness"), true);
-            this._addEqFilter(aFilters, "Classofbusiness", oWizard.getProperty("/accountClassOfBusiness"), true);
-            this._addEqFilter(aFilters, "Businesstype", oWizard.getProperty("/accountBusinessType"), true);
-            this._addDateFilter(aFilters, "Startofaccperiod", oWizard.getProperty("/accountStartPeriodDate"));
-            this._addDateFilter(aFilters, "Endofaccperiod", oWizard.getProperty("/accountEndPeriodDate"));
-            this._addEqFilter(aFilters, "AccFunction", oWizard.getProperty("/accountFunction"), true);
-            this._addEqFilter(aFilters, "CreatedBy", oWizard.getProperty("/accountCreatedBy"), true);
-            this._addDateFilter(aFilters, "CreationDate", oWizard.getProperty("/accountCreationDate"));
-            this._addEqFilter(aFilters, "processingID", oWizard.getProperty("/accountProcessRefId"));
+    // V4 Edm.Date: pass the "yyyy-MM-dd" string, not a Date object
+    this._addEqFilter(aFilters, "FIpostingdate",   oWizard.getProperty("/accountFIPostingDate"));
+    this._addEqFilter(aFilters, "Startofaccperiod", oWizard.getProperty("/accountStartPeriodDate"));
+    this._addEqFilter(aFilters, "Endofaccperiod",   oWizard.getProperty("/accountEndPeriodDate"));
+    this._addEqFilter(aFilters, "CreationDate",     oWizard.getProperty("/accountCreationDate"));
 
+    this._addEqFilter(aFilters, "SectionNumber",   oWizard.getProperty("/accountSectionNumber"), true);
+    this._addEqFilter(aFilters, "UWyear",          oWizard.getProperty("/accountUWYear"));
+    this._addEqFilter(aFilters, "Lineofbusiness",  oWizard.getProperty("/accountLineOfBusiness"), true);
+    this._addEqFilter(aFilters, "Classofbusiness", oWizard.getProperty("/accountClassOfBusiness"), true);
+    this._addEqFilter(aFilters, "Businesstype",    oWizard.getProperty("/accountBusinessType"), true);
+    this._addEqFilter(aFilters, "AccFunction",     oWizard.getProperty("/accountFunction"), true);
+    this._addEqFilter(aFilters, "CreatedBy",       oWizard.getProperty("/accountCreatedBy"), true);
+    this._addEqFilter(aFilters, "processingID",    oWizard.getProperty("/accountProcessRefId"));
             this._runGo({
-                model: "ZRI_SB_ACC_DATA",
-                path: "/Account",
+                model: "zui_srt_accounts",
+                path: "/Accounts",
                 label: "Account",
                 filters: aFilters,
                 requireCriteria: true // accounts: never load the full table
             });
         },
 
-        onRIPGo: function () {
+       onRIPGo: function () {
 
-            var oWizard = this._getWizardModel();
-            var aFilters = [];
+    var oWizard = this._getWizardModel();
+    var aFilters = [];
 
-            var fRip = this._getTokenFilter("ripNumberInput", "RIPNumber");
-            if (fRip) { aFilters.push(fRip); }
+    var fRip = this._getTokenFilter("ripNumberInput", "RIPNumber");
+    if (fRip) { aFilters.push(fRip); }
 
-            this._addEqFilter(aFilters, "CreatedBy", oWizard.getProperty("/ripCreatedBy"), true);
-            this._addDateFilter(aFilters, "Createdon", oWizard.getProperty("/ripCreationDate"));
-            this._addEqFilter(aFilters, "ProcessingID", oWizard.getProperty("/ripProcessRefId"));
-            this._addEqFilter(aFilters, "Syst", oWizard.getProperty("/ripTargetSystem"));
+    this._addEqFilter(aFilters, "CreatedBy",    oWizard.getProperty("/ripCreatedBy"), true);
+    // Edm.Date in V4: pass the "yyyy-MM-dd" string, not a Date object
+    this._addEqFilter(aFilters, "Createdon",    oWizard.getProperty("/ripCreationDate"));
+    this._addEqFilter(aFilters, "ProcessingID", oWizard.getProperty("/ripProcessRefId"));
+    this._addEqFilter(aFilters, "Syst",         oWizard.getProperty("/ripTargetSystem"));
 
-            this._runGo({
-                model: "ZRI_SB_RIP_DATA",
-                path: "/RIP",
-                label: "RIP",
-                filters: aFilters
-            });
-        },
+    this._runGo({
+        model: "zui_srt_rip",     // model key from manifest.json
+        path: "/Rip",             // entity set name (case-sensitive)
+        label: "RIP",
+        filters: aFilters
+    });
+},
 
         onTCRGo: function () {
 
@@ -1289,8 +1340,8 @@ sap.ui.define([
             this._addEqFilter(aFilters, "TtyNo", oWizard.getProperty("/lrmTreatyNumber"), true);
 
             this._runGo({
-                model: "ZRI_S_LRM_DATA",
-                path: "/ZRI_C_LRM_DATA",
+                model: "zui_srt_lrm",
+                path: "/Lrm",
                 label: "LRM",
                 filters: aFilters
             });
@@ -1577,80 +1628,135 @@ sap.ui.define([
         // =========================================================
         _openRangeValueHelp: function (mCfg) {
 
-            var oView = this.getView();
-            var oInput = this.byId(mCfg.inputId);
-            var oModel = oView.getModel(mCfg.model);
+    var oView = this.getView();
+    var oInput = this.byId(mCfg.inputId);
 
-            if (!oInput || !oModel) {
-                MessageToast.show("Value help is not available.");
-                return;
-            }
+    // a model instance (V4 value list) wins over a model name from the manifest
+    var oModel = mCfg.modelInstance || oView.getModel(mCfg.model);
 
-            var oVHD = new ValueHelpDialog({
-                title: mCfg.title,
-                supportMultiselect: true,
-                supportRanges: true,
-                supportRangesOnly: false,
-                key: mCfg.key,
-                descriptionKey: mCfg.descriptionKey,
-                ok: function (oEvent) {
-                    oInput.setTokens(oEvent.getParameter("tokens"));
-                    oVHD.close();
-                },
-                cancel: function () { oVHD.close(); },
-                afterClose: function () { oVHD.destroy(); }
-            });
+    if (!oInput || !oModel) {
+        MessageToast.show("Value help is not available.");
+        return;
+    }
 
-            oVHD.setRangeKeyFields([{
-                label: mCfg.title,
-                key: mCfg.key,
-                type: "string"
-            }]);
+    var bV4 = oModel.isA("sap.ui.model.odata.v4.ODataModel");
 
-            oVHD.setTokens(oInput.getTokens().map(function (t) { return t.clone(); }));
-
-            var oSearch = new SearchField({ placeholder: "Search" });
-            var oFB = new FilterBar({
-                advancedMode: true,
-                search: function () {
-                    oVHD.getTableAsync().then(function (oTable) {
-                        var sV = (oSearch.getValue() || "").trim();
-                        var oB = oTable.getBinding("rows");
-                        if (!oB) { return; }
-                        oB.filter(sV ? [new Filter({
-                            filters: [
-                                new Filter(mCfg.key, FilterOperator.Contains, sV.toUpperCase()),
-                                new Filter(mCfg.descriptionKey, FilterOperator.Contains, sV)
-                            ],
-                            and: false
-                        })] : []);
-                    });
-                }
-            });
-            oSearch.attachSearch(function () { oFB.search(); });
-            oFB.setBasicSearch(oSearch);
-            oVHD.setFilterBar(oFB);
-
-            oVHD.getTableAsync().then(function (oTable) {
-                oTable.setModel(oModel);
-                mCfg.columns.forEach(function (c) {
-                    oTable.addColumn(new TableColumn({
-                        label: new Label({ text: c.label }),
-                        template: new Text({ text: "{" + c.property + "}" })
-                    }));
-                });
-                oTable.bindRows({ path: "/" + mCfg.entitySet });
-                oVHD.update();
-            });
-
-            oView.addDependent(oVHD);
-            oVHD.open();
+    var oVHD = new ValueHelpDialog({
+        title: mCfg.title,
+        supportMultiselect: true,
+        supportRanges: true,
+        supportRangesOnly: false,
+        key: mCfg.key,
+        descriptionKey: mCfg.descriptionKey,
+        ok: function (oEvent) {
+            oInput.setTokens(oEvent.getParameter("tokens"));
+            oVHD.close();
         },
+        cancel: function () { oVHD.close(); },
+        afterClose: function () { oVHD.destroy(); }
+    });
+
+    oVHD.setRangeKeyFields([{
+        label: mCfg.title,
+        key: mCfg.key,
+        type: "string"
+    }]);
+
+    oVHD.setTokens(oInput.getTokens().map(function (t) { return t.clone(); }));
+
+    var oSearch = new SearchField({ placeholder: "Search" });
+    var oFB = new FilterBar({
+        advancedMode: true,
+        search: function () {
+            oVHD.getTableAsync().then(function (oTable) {
+                var sV = (oSearch.getValue() || "").trim();
+                var oB = oTable.getBinding("rows");
+                if (!oB) { return; }
+                oB.filter(sV ? [new Filter({
+                    filters: [
+                        new Filter(mCfg.key, FilterOperator.Contains, sV.toUpperCase()),
+                        new Filter(mCfg.descriptionKey, FilterOperator.Contains, sV)
+                    ],
+                    and: false
+                })] : []);
+            });
+        }
+    });
+    oSearch.attachSearch(function () { oFB.search(); });
+    oFB.setBasicSearch(oSearch);
+    oVHD.setFilterBar(oFB);
+
+    oVHD.getTableAsync().then(function (oTable) {
+        oTable.setModel(oModel);
+        mCfg.columns.forEach(function (c) {
+            oTable.addColumn(new TableColumn({
+                label: new Label({ text: c.label }),
+                template: new Text({ text: "{" + c.property + "}" })
+            }));
+        });
+
+        var mBind = { path: "/" + mCfg.entitySet };
+        if (bV4) {
+            mBind.parameters = { $count: true };   // V4 needs $count for the row count
+        }
+        oTable.bindRows(mBind);
+
+        oVHD.update();
+    });
+
+    oView.addDependent(oVHD);
+    oVHD.open();
+},
+        _openV4ValueHelp: function (mCfg) {
+    // mCfg: { inputId, title, model, property }  e.g. property: "ZRI_C_SRT_TREATY/TreatyNumber"
+    var oMainModel = this.getView().getModel(mCfg.model);
+
+    if (!oMainModel) {
+        MessageToast.show("Value help is not available.");
+        return;
+    }
+
+    oMainModel.getMetaModel()
+        .requestValueListInfo("/" + mCfg.property, true)
+        .then(function (mInfo) {
+
+            var oInfo = mInfo[""] || mInfo[Object.keys(mInfo)[0]];
+            var sProp = mCfg.property.split("/").pop();
+
+            var aParams = oInfo.Parameters.filter(function (p) {
+                return p.ValueListProperty;
+            });
+
+            var oKeyParam = aParams.filter(function (p) {
+                return p.LocalDataProperty &&
+                       p.LocalDataProperty.$PropertyPath === sProp;
+            })[0] || aParams[0];
+
+            var oDescParam = aParams.filter(function (p) {
+                return p !== oKeyParam;
+            })[0] || oKeyParam;
+
+            this._openRangeValueHelp({
+                inputId: mCfg.inputId,
+                title: mCfg.title,
+                modelInstance: oInfo.$model,          // the F4 model, created by UI5
+                entitySet: oInfo.CollectionPath,
+                key: oKeyParam.ValueListProperty,
+                descriptionKey: oDescParam.ValueListProperty,
+                columns: aParams.map(function (p) {
+                    return { label: p.ValueListProperty, property: p.ValueListProperty };
+                })
+            });
+        }.bind(this))
+        .catch(function () {
+            MessageToast.show("No value help is defined for this field.");
+        });
+},
 
         onTtyValueHelp: function () {
-            this._openRangeValueHelp({
+            this._openV4ValueHelp({
                 inputId: "treatyInput", title: "Treaty Number",
-                model: "ZRI_S_TTY_DATA", entitySet: "ZRI_I_VTGNR_VH",
+                model: "zui_srt_treaty", entitySet: "ZRI_C_SRT_TREATY",
                 key: "vtgnr", descriptionKey: "Vtgbez",
                 columns: [
                     { label: "Treaty Number", property: "vtgnr" },
@@ -2118,148 +2224,148 @@ sap.ui.define([
 
             this.getOwnerComponent().getRouter().navTo("objectDetails");
         },
-    
 
-onDelete: function () {
-    var oWizard = this._getWizardModel();
-    var oModel = this.getView().getModel("ZGS_SRT_SRV");
 
-    var sGroupId = oWizard.getProperty("/groupId");
-    var sRfc = oWizard.getProperty("/rfcDestination");
-    var aSelected = oWizard.getProperty("/selectedResults") || [];
+        onDelete: function () {
+            var oWizard = this._getWizardModel();
+            var oModel = this.getView().getModel("ZGS_SRT_SRV");
 
-    if (!oModel) {
-        sap.m.MessageBox.error("Deletion service is not available.");
-        return;
-    }
+            var sGroupId = oWizard.getProperty("/groupId");
+            var sRfc = oWizard.getProperty("/rfcDestination");
+            var aSelected = oWizard.getProperty("/selectedResults") || [];
 
-    // if (sGroupId !== "RIP") {
-    //     sap.m.MessageToast.show(
-    //         "Delete is currently available only for RIP."
-    //     );
-    //     return;
-    // }
-
-    if (!sRfc) {
-        sap.m.MessageToast.show("Please select an RFC destination.");
-        return;
-    }
-
-    if (!aSelected.length) {
-        sap.m.MessageToast.show("Please select at least one row.");
-        return;
-    }
-
-    var oConfig = this._getResultTableConfig(sGroupId);
-
-    if (!oConfig || !oConfig.sourceProperty) {
-        sap.m.MessageBox.error(
-            " source property configuration was not found."
-        );
-        return;
-    }
-
-    // Collect unique SOURCE RIP numbers from selected result rows
-    var aSourceRips = [];
-
-    aSelected.forEach(function (oRow) {
-        var vSourceRip = oRow[oConfig.sourceProperty];
-
-        if (vSourceRip !== undefined &&
-            vSourceRip !== null &&
-            String(vSourceRip).trim() !== "") {
-
-            var sSourceRip = String(vSourceRip).trim();
-
-            if (aSourceRips.indexOf(sSourceRip) === -1) {
-                aSourceRips.push(sSourceRip);
+            if (!oModel) {
+                sap.m.MessageBox.error("Deletion service is not available.");
+                return;
             }
-        }
-    });
 
-    if (!aSourceRips.length) {
-        sap.m.MessageBox.error(
-            "No valid source numbers found in the selected rows."
-        );
-        return;
-    }
+            // if (sGroupId !== "RIP") {
+            //     sap.m.MessageToast.show(
+            //         "Delete is currently available only for RIP."
+            //     );
+            //     return;
+            // }
 
-    var that = this;
+            if (!sRfc) {
+                sap.m.MessageToast.show("Please select an RFC destination.");
+                return;
+            }
 
-    sap.m.MessageBox.confirm(
-        "The target objects mapped from the following source object " +
-        "numbers will be deleted:\n\n" +
-        aSourceRips.join(", ") +
-        "\n\nDo you want to continue?",
-        {
-            title: "Confirm Deletion",
-            actions: [
-                sap.m.MessageBox.Action.OK,
-                sap.m.MessageBox.Action.CANCEL
-            ],
-            emphasizedAction: sap.m.MessageBox.Action.OK,
+            if (!aSelected.length) {
+                sap.m.MessageToast.show("Please select at least one row.");
+                return;
+            }
 
-            onClose: function (sAction) {
-                if (sAction !== sap.m.MessageBox.Action.OK) {
-                    return;
+            var oConfig = this._getResultTableConfig(sGroupId);
+
+            if (!oConfig || !oConfig.sourceProperty) {
+                sap.m.MessageBox.error(
+                    " source property configuration was not found."
+                );
+                return;
+            }
+
+            // Collect unique SOURCE RIP numbers from selected result rows
+            var aSourceRips = [];
+
+            aSelected.forEach(function (oRow) {
+                var vSourceRip = oRow[oConfig.sourceProperty];
+
+                if (vSourceRip !== undefined &&
+                    vSourceRip !== null &&
+                    String(vSourceRip).trim() !== "") {
+
+                    var sSourceRip = String(vSourceRip).trim();
+
+                    if (aSourceRips.indexOf(sSourceRip) === -1) {
+                        aSourceRips.push(sSourceRip);
+                    }
                 }
+            });
 
-                that._openBusy("Deleting target objects...");
-
-                oModel.create("/DeleteSet", {
-                    iv_grp_id: sGroupId,
-                    iv_rfc: sRfc,
-                    iv_rip_from: aSourceRips.join(",")
-                }, {
-                   
-success: function (oData) {
-    if (that._oBusyDialog) {
-        that._oBusyDialog.close();
-    }
-
-    // Use the exact property names exposed by $metadata
-    var iSubrc = Number(oData.ev_subrc);
-    var sMessage = oData.Message || "";
-
-    if (isNaN(iSubrc) || iSubrc !== 0) {
-        sap.m.MessageBox.error(
-            sMessage || "deletion failed."
-        );
-        return;
-    }
-
-    sap.m.MessageBox.success(
-        sMessage || "Target object deletion completed successfully.",
-        {
-            onClose: function () {
-                Promise.resolve(
-                    that._refreshResultTable()
-                ).catch(function () {
-                    sap.m.MessageToast.show(
-                        "Deleted successfully, but refreshing the table failed."
-                    );
-                });
+            if (!aSourceRips.length) {
+                sap.m.MessageBox.error(
+                    "No valid source numbers found in the selected rows."
+                );
+                return;
             }
-        }
-    );
-},
 
+            var that = this;
 
-                    error: function (oError) {
-                        if (that._oBusyDialog) {
-                            that._oBusyDialog.close();
+            sap.m.MessageBox.confirm(
+                "The target objects mapped from the following source object " +
+                "numbers will be deleted:\n\n" +
+                aSourceRips.join(", ") +
+                "\n\nDo you want to continue?",
+                {
+                    title: "Confirm Deletion",
+                    actions: [
+                        sap.m.MessageBox.Action.OK,
+                        sap.m.MessageBox.Action.CANCEL
+                    ],
+                    emphasizedAction: sap.m.MessageBox.Action.OK,
+
+                    onClose: function (sAction) {
+                        if (sAction !== sap.m.MessageBox.Action.OK) {
+                            return;
                         }
 
-                        sap.m.MessageBox.error(
-                            "deletion failed.\n" +
-                            that._getErrorText(oError)
-                        );
+                        that._openBusy("Deleting target objects...");
+
+                        oModel.create("/DeleteSet", {
+                            iv_grp_id: sGroupId,
+                            iv_rfc: sRfc,
+                            iv_rip_from: aSourceRips.join(",")
+                        }, {
+
+                            success: function (oData) {
+                                if (that._oBusyDialog) {
+                                    that._oBusyDialog.close();
+                                }
+
+                                // Use the exact property names exposed by $metadata
+                                var iSubrc = Number(oData.ev_subrc);
+                                var sMessage = oData.Message || "";
+
+                                if (isNaN(iSubrc) || iSubrc !== 0) {
+                                    sap.m.MessageBox.error(
+                                        sMessage || "deletion failed."
+                                    );
+                                    return;
+                                }
+
+                                sap.m.MessageBox.success(
+                                    sMessage || "Target object deletion completed successfully.",
+                                    {
+                                        onClose: function () {
+                                            Promise.resolve(
+                                                that._refreshResultTable()
+                                            ).catch(function () {
+                                                sap.m.MessageToast.show(
+                                                    "Deleted successfully, but refreshing the table failed."
+                                                );
+                                            });
+                                        }
+                                    }
+                                );
+                            },
+
+
+                            error: function (oError) {
+                                if (that._oBusyDialog) {
+                                    that._oBusyDialog.close();
+                                }
+
+                                sap.m.MessageBox.error(
+                                    "deletion failed.\n" +
+                                    that._getErrorText(oError)
+                                );
+                            }
+                        });
                     }
-                });
-            }
-        }
-    );
-},
+                }
+            );
+        },
 
 
 

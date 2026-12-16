@@ -69,6 +69,26 @@ server:
             url: http://mgss81a.aws.msg.de:44300
             client: '800'
             destination: T30onPrem
+          - path: /sap/opu/odata4/sap/zui_srt_bu_par/srvd/sap/zui_srt_bu_par/0001/
+            url: http://mgss81a.aws.msg.de:44300
+            client: '800'
+            destination: T30onPrem
+          - path: /sap/opu/odata4/sap/zui_srt_treaty/srvd/sap/zui_srt_treaty/0001/
+            url: http://mgss81a.aws.msg.de:44300
+            client: '800'
+            destination: T30onPrem
+          - path: /sap/opu/odata4/sap/zui_srt_rip/srvd/sap/zui_srt_rip/0001/
+            url: http://mgss81a.aws.msg.de:44300
+            client: '800'
+            destination: T30onPrem
+          - path: /sap/opu/odata4/sap/zui_srt_accounts/srvd/sap/zui_srt_accounts/0001/
+            url: http://mgss81a.aws.msg.de:44300
+            client: '800'
+            destination: T30onPrem
+          - path: /sap/opu/odata4/sap/zui_srt_lrm/srvd/sap/zui_srt_lrm/0001/
+            url: http://mgss81a.aws.msg.de:44300
+            client: '800'
+            destination: T30onPrem
     - name: sap-fe-mockserver
       beforeMiddleware: csp
       configuration:
@@ -113,6 +133,26 @@ server:
           - urlPath: /sap/opu/odata/sap/ZRI_S_LRM_DATA
             metadataPath: ./webapp/localService/ZRI_S_LRM_DATA/metadata.xml
             mockdataPath: ./webapp/localService/ZRI_S_LRM_DATA/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/zui_srt_bu_par/srvd/sap/zui_srt_bu_par/0001
+            metadataPath: ./webapp/localService/zui_srt_bu_par/metadata.xml
+            mockdataPath: ./webapp/localService/zui_srt_bu_par/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/zui_srt_treaty/srvd/sap/zui_srt_treaty/0001
+            metadataPath: ./webapp/localService/zui_srt_treaty/metadata.xml
+            mockdataPath: ./webapp/localService/zui_srt_treaty/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/zui_srt_rip/srvd/sap/zui_srt_rip/0001
+            metadataPath: ./webapp/localService/zui_srt_rip/metadata.xml
+            mockdataPath: ./webapp/localService/zui_srt_rip/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/zui_srt_accounts/srvd/sap/zui_srt_accounts/0001
+            metadataPath: ./webapp/localService/zui_srt_accounts/metadata.xml
+            mockdataPath: ./webapp/localService/zui_srt_accounts/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/zui_srt_lrm/srvd/sap/zui_srt_lrm/0001
+            metadataPath: ./webapp/localService/zui_srt_lrm/metadata.xml
+            mockdataPath: ./webapp/localService/zui_srt_lrm/data
             generateMockData: true
         annotations:
           - localPath: ./webapp/localService/mainService/ZRI_SB_DATA_VAN.xml

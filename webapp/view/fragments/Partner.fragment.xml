@@ -7,7 +7,7 @@
         <HBox
             width="100%"
             alignItems="Center"
-            justifyContent="Start"
+            justifyContent="SpaceBetween"
             class="sapUiTinyMarginBottom"
         >
             <HBox alignItems="Center">
@@ -16,21 +16,18 @@
                     size="1.4rem"
                     class="srtSectionIcon"
                 />
-
                 <Title
                     text="Selection Criteria"
                     level="H3"
                     class="srtSectionTitle"
                 />
-                <ToolbarSpacer width="65rem"></ToolbarSpacer>
-
-                <Button
-                    
-                    text="Process Log"
-                    type="Transparent"
-                    press="onProcessLogPress"
-                />
             </HBox>
+
+            <Button
+                text="Process Log"
+                type="Transparent"
+                press="onProcessLogPress"
+            />
         </HBox>
 
         <!-- FILTER ROW -->
@@ -41,53 +38,51 @@
             wrap="Wrap"
             class="srtFilterRow"
         >
-            <!-- Business Partner -->
-            <VBox width="20rem">
-                <Label
-                    text="Business Partner"
-                    class="srtFieldLabel"
-                />
-
-                <Input submit="onBPGo"
+            <!-- Business Partner (partner) -->
+            <VBox width="16rem" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                <Label text="Business Partner" class="srtFieldLabel" />
+                <Input
                     id="businessPartnerInput"
                     width="100%"
                     value="{wizard>/businessPartner}"
                     placeholder="Enter Business Partner"
                     showValueHelp="true"
                     valueHelpRequest="onBusinessPartnerValueHelp"
+                    submit="onBPGo"
                 />
             </VBox>
 
-            <ToolbarSpacer width="2rem" />
-
-            <!-- Process Ref ID -->
-            <VBox width="20rem">
-                <Label
-                    text="Process Ref ID"
-                    class="srtFieldLabel"
+            <!-- BP External (bpext) -->
+            <VBox width="16rem" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                <Label text="BP External" class="srtFieldLabel" />
+                <Input
+                    id="bpExternalInput"
+                    width="100%"
+                    value="{wizard>/bpExternal}"
+                    placeholder="Enter External BP"
+                    submit="onBPGo"
                 />
+            </VBox>
 
-                <Input submit="onBPGo"
+            <!-- Process Ref ID (ProcessingId) -->
+            <VBox width="16rem" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                <Label text="Process Ref ID" class="srtFieldLabel" />
+                <Input
                     id="processRefIdInput"
                     width="100%"
                     value="{wizard>/processRefId}"
                     placeholder="Enter Process Ref ID"
+                    submit="onBPGo"
                 />
             </VBox>
 
-            <ToolbarSpacer width="2rem" />
-
-            <!-- Target System -->
-            <VBox width="20rem">
-                <Label
-                    text="Target System"
-                    class="srtFieldLabel"
-                />
-
+            <!-- Target System (Syst) -->
+            <VBox width="16rem" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                <Label text="Target System" class="srtFieldLabel" />
                 <ComboBox
                     id="rfcDestination"
                     width="100%"
-                    selectedKey="{wizard>/rfcDestination}"
+                    selectedKey="{wizard>/targetSystem}"
                     items="{ZRI_SB_RIP_DATA>/RFC}"
                     showSecondaryValues="false"
                 >
@@ -98,15 +93,33 @@
                 </ComboBox>
             </VBox>
 
-            <ToolbarSpacer width="2rem" />
+            <!-- Target Business Partner (target_bp_num) -->
+            <VBox width="16rem" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                <Label text="Target Business Partner" class="srtFieldLabel" />
+                <Input
+                    id="targetBpInput"
+                    width="100%"
+                    value="{wizard>/targetBpNum}"
+                    placeholder="Enter Target BP"
+                    submit="onBPGo"
+                />
+            </VBox>
+
+            <!-- BP Type (type) -->
+            <VBox width="12rem" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                <Label text="BP Type" class="srtFieldLabel" />
+                <Input
+                    id="bpTypeInput"
+                    width="100%"
+                    value="{wizard>/bpType}"
+                    placeholder="Enter BP Type"
+                    submit="onBPGo"
+                />
+            </VBox>
 
             <!-- Go Button -->
-            <VBox width="5rem">
-                <Label
-                    text=" "
-                    class="srtFieldLabel"
-                />
-
+            <VBox width="5rem" class="sapUiTinyMarginBottom">
+                <Label text=" " class="srtFieldLabel" />
                 <Button
                     text="Go"
                     type="Emphasized"
