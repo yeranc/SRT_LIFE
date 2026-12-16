@@ -409,49 +409,64 @@ sap.ui.define([
         // =========================================================
         // GROUP IDS
         // =========================================================
-        _loadGroupIds: function () {
+        
 
-            var oODataModel = this.getOwnerComponent().getModel();
+_loadGroupIds: async function () {
+    var oODataModel = this.getOwnerComponent().getModel("zui_srt_treaty");
 
-            if (!oODataModel) {
-                MessageToast.show("OData model is not available.");
-                return;
-            }
+    if (!oODataModel) {
+        MessageToast.show("OData model is not available.");
+        return;
+    }
 
-            var oGroupModel = new JSONModel({ items: [] });
-            this.getView().setModel(oGroupModel, "groupIds");
+    var oGroupModel = new JSONModel({ items: [] });
+    this.getView().setModel(oGroupModel, "groupIds");
 
-            oODataModel.read("/ZRI_GRPID_VH", {
-                filters: [
-                    new Filter({
-                        filters: [
-                            new Filter("GrpId", FilterOperator.NE, "CD"),
-                            new Filter("GrpId", FilterOperator.NE, "INSOBJ")
-                        ],
-                        and: true
-                    })
-                ],
-                success: function (oData) {
+    var oListBinding;
+    
+    try {
+        oListBinding = oODataModel.bindList(
+    "/ZRI_I_SRT_GRPID_VH",
+    undefined,
+    undefined,
+    [
+        new Filter("GrpId", FilterOperator.NE, "CD"),
+        new Filter("GrpId", FilterOperator.NE, "INSOBJ")
+    ],
+    {
+        $select: "GrpId,Description"
+    }
+);
 
-                    var aItems = (oData.results || []).map(function (oItem) {
-                        return {
-                            GrpId: oItem.GrpId,
-                            text: oItem.GrpId + " - " + (oItem.Description || "")
-                        };
-                    });
+var aContexts = await oListBinding.requestContexts(0, 1000);
 
-                    // LRM exists only in the frontend
-                    if (!aItems.some(function (oItem) { return oItem.GrpId === "LRM"; })) {
-                        aItems.push({ GrpId: "LRM", text: "LRM" });
-                    }
+var aItems = aContexts
+    .map(function (oContext) {
+        var oItem = oContext.getObject();
 
-                    oGroupModel.setProperty("/items", aItems);
-                },
-                error: function () {
-                    MessageToast.show("Unable to load Group IDs.");
-                }
-            });
-        },
+        return {
+            GrpId: oItem.GrpId,
+            text: oItem.GrpId + " - " + (oItem.Description || "")
+        };
+    })
+    .filter(function (oItem) {
+        return oItem.GrpId !== "CD" &&
+               oItem.GrpId !== "INSOBJ";
+    });
+
+oGroupModel.setProperty("/items", aItems);
+
+    } catch (oError) {
+        console.error("Unable to load Group IDs:", oError);
+        MessageToast.show("Unable to load Group IDs.");
+    } finally {
+        if (oListBinding) {
+            oListBinding.destroy();
+        }
+    }
+},
+
+
 
         // =========================================================
         // NAVIGATION / RESET

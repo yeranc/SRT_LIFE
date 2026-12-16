@@ -1,454 +1,503 @@
-<?xml version="1.0" encoding="utf-8"?>
-<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
-    </edmx:Reference>
-    <edmx:DataServices>
-        <Schema Namespace="com.sap.gateway.srvd.zui_srt_treaty.v0001" Alias="SAP__self">
-            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
-            <EntityType Name="ZRI_C_SRT_TREATYType">
-                <Key>
-                    <PropertyRef Name="TreatyNumber"/>
-                </Key>
-                <Property Name="TreatyNumber" Type="Edm.String" Nullable="false" MaxLength="20"/>
-                <Property Name="PeriodStartDate" Type="Edm.Date"/>
-                <Property Name="SectionNumber" Type="Edm.String" Nullable="false" MaxLength="4"/>
-                <Property Name="processingID" Type="Edm.String" Nullable="false" MaxLength="20"/>
-                <Property Name="syst" Type="Edm.String" Nullable="false" MaxLength="10"/>
-                <Property Name="CreatedTreaty" Type="Edm.String" Nullable="false" MaxLength="20"/>
-                <Property Name="LineOfBusiness" Type="Edm.String" Nullable="false" MaxLength="24"/>
-                <Property Name="ClassOfBusiness" Type="Edm.String" Nullable="false" MaxLength="24"/>
-                <Property Name="BusinessTypeNumber" Type="Edm.String" Nullable="false" MaxLength="3"/>
-                <Property Name="Area" Type="Edm.String" Nullable="false" MaxLength="24"/>
-                <Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
-                <Property Name="CreationDate" Type="Edm.Date"/>
-                <Property Name="ChangedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
-                <Property Name="NavigationObject" Type="Edm.String" Nullable="false" MaxLength="6"/>
-                <Property Name="NavigationKey" Type="Edm.String" Nullable="false" MaxLength="20"/>
-                <Property Name="NavigationUrl" Type="Edm.String" Nullable="false" MaxLength="500"/>
-            </EntityType>
-            <EntityContainer Name="Container">
-                <EntitySet Name="ZRI_C_SRT_TREATY" EntityType="com.sap.gateway.srvd.zui_srt_treaty.v0001.ZRI_C_SRT_TREATYType"/>
-            </EntityContainer>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/TreatyNumber">
-                <Annotation Term="SAP__common.Label" String="Treaty Number"/>
-                <Annotation Term="SAP__common.IsUpperCase"/>
-                <Annotation Term="SAP__common.ValueListReferences">
-                    <Collection>
-                        <String>../../../../srvd_f4/sap/zri_i_srt_vtgnr_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.treatynumber'/$metadata</String>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__common.Heading" String="Treaty Number"/>
-                <Annotation Term="SAP__common.QuickInfo" String="Treaty Number"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/PeriodStartDate">
-                <Annotation Term="SAP__common.Label" String="Period Start Date"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/processingID">
-                <Annotation Term="SAP__common.Label" String="Process Ref ID"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/syst">
-                <Annotation Term="SAP__common.Label" String="Target System"/>
-                <Annotation Term="SAP__common.IsUpperCase"/>
-                <Annotation Term="SAP__common.Heading" String="System from which message comes"/>
-                <Annotation Term="SAP__common.QuickInfo" String="Logical system from which message originates"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/CreatedTreaty">
-                <Annotation Term="SAP__common.Label" String="Target Treaty Number"/>
-                <Annotation Term="SAP__common.IsUpperCase"/>
-                <Annotation Term="SAP__common.Heading" String="Target Treaty Number"/>
-                <Annotation Term="SAP__common.QuickInfo" String="Target Treaty Number"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/LineOfBusiness">
-                <Annotation Term="SAP__common.Label" String="Line of Business"/>
-                <Annotation Term="SAP__common.ValueListReferences">
-                    <Collection>
-                        <String>../../../../srvd_f4/sap/zri_i_srt_lob_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.lineofbusiness'/$metadata</String>
-                    </Collection>
-                </Annotation>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/ClassOfBusiness">
-                <Annotation Term="SAP__common.Label" String="Class of Business"/>
-                <Annotation Term="SAP__common.ValueListReferences">
-                    <Collection>
-                        <String>../../../../srvd_f4/sap/zri_i_srt_cob_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.classofbusiness'/$metadata</String>
-                    </Collection>
-                </Annotation>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/BusinessTypeNumber">
-                <Annotation Term="SAP__common.Label" String="Business Type"/>
-                <Annotation Term="SAP__common.ValueListReferences">
-                    <Collection>
-                        <String>../../../../srvd_f4/sap/zri_i_srt_gartnr_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.businesstypenumber'/$metadata</String>
-                    </Collection>
-                </Annotation>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/Area">
-                <Annotation Term="SAP__common.Label" String="Area"/>
-                <Annotation Term="SAP__common.ValueListReferences">
-                    <Collection>
-                        <String>../../../../srvd_f4/sap/zri_i_srt_area_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.area'/$metadata</String>
-                    </Collection>
-                </Annotation>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/CreatedBy">
-                <Annotation Term="SAP__common.Label" String="Created By"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/CreationDate">
-                <Annotation Term="SAP__common.Label" String="Creation Date"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/NavigationKey">
-                <Annotation Term="SAP__common.IsUpperCase"/>
-                <Annotation Term="SAP__UI.Hidden"/>
-                <Annotation Term="SAP__common.Label" String="Target Treaty Number"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType">
-                <Annotation Term="SAP__common.Label" String="SRT - TREATY"/>
-                <Annotation Term="SAP__UI.Facets">
-                    <Collection>
-                        <Record Type="SAP__UI.ReferenceFacet">
-                            <PropertyValue Property="Label" String="Treaty Details"/>
-                            <PropertyValue Property="ID" String="TreatyDetails"/>
-                            <PropertyValue Property="Target" AnnotationPath="@SAP__UI.Identification"/>
-                        </Record>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__UI.HeaderInfo">
-                    <Record>
-                        <PropertyValue Property="TypeName" String="Treaty"/>
-                        <PropertyValue Property="TypeNamePlural" String="Treaty's List"/>
-                        <PropertyValue Property="Title">
-                            <Record Type="SAP__UI.DataField">
-                                <PropertyValue Property="Label" String="Treaty Number"/>
-                                <PropertyValue Property="Value" String="">
-                                    <Annotation Term="SAP__core.Messages">
-                                        <Collection>
-                                            <Record>
-                                                <PropertyValue Property="code" String="SADL_GW_EXP_VOCAN-001"/>
-                                                <PropertyValue Property="message" String="Property 'vtgnr' of annotation 'UI.HEADERINFO.TITLE' in proj./view 'ZRI_C_SRT_TREATY' not found"/>
-                                                <PropertyValue Property="severity" String="error"/>
-                                            </Record>
-                                        </Collection>
-                                    </Annotation>
-                                </PropertyValue>
-                            </Record>
-                        </PropertyValue>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__UI.Identification">
-                    <Collection>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="TreatyNumber"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="processingID"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="syst"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="CreatedTreaty"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="PeriodStartDate"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="LineOfBusiness"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="ClassOfBusiness"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="Area"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="BusinessTypeNumber"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="CreatedBy"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="CreationDate"/>
-                        </Record>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__UI.LineItem">
-                    <Collection>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="TreatyNumber"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="processingID"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="syst"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataFieldWithUrl">
-                            <PropertyValue Property="Label" String="Target Treaty Number"/>
-                            <PropertyValue Property="Value" Path="CreatedTreaty"/>
-                            <PropertyValue Property="Url" Path="NavigationUrl"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="PeriodStartDate"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="LineOfBusiness"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="ClassOfBusiness"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="Area"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="BusinessTypeNumber"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="CreatedBy"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="CreationDate"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataFieldForAction">
-                            <PropertyValue Property="Label" String="Copy Again"/>
-                            <PropertyValue Property="Action" String="">
-                                <Annotation Term="SAP__core.Messages">
-                                    <Collection>
-                                        <Record>
-                                            <PropertyValue Property="message" String="ERROR: Mandatory Value for Action not found"/>
-                                            <PropertyValue Property="severity" String="error"/>
-                                        </Record>
-                                    </Collection>
-                                </Annotation>
-                            </PropertyValue>
-                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/ChangeSet"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataFieldForAction">
-                            <PropertyValue Property="Label" String="Copy/Update"/>
-                            <PropertyValue Property="Action" String="">
-                                <Annotation Term="SAP__core.Messages">
-                                    <Collection>
-                                        <Record>
-                                            <PropertyValue Property="message" String="ERROR: Mandatory Value for Action not found"/>
-                                            <PropertyValue Property="severity" String="error"/>
-                                        </Record>
-                                    </Collection>
-                                </Annotation>
-                            </PropertyValue>
-                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/ChangeSet"/>
-                        </Record>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__UI.SelectionFields">
-                    <Collection>
-                        <PropertyPath>TreatyNumber</PropertyPath>
-                        <PropertyPath>PeriodStartDate</PropertyPath>
-                        <PropertyPath>LineOfBusiness</PropertyPath>
-                        <PropertyPath>ClassOfBusiness</PropertyPath>
-                        <PropertyPath>Area</PropertyPath>
-                        <PropertyPath>BusinessTypeNumber</PropertyPath>
-                        <PropertyPath>CreatedBy</PropertyPath>
-                        <PropertyPath>CreationDate</PropertyPath>
-                        <PropertyPath>processingID</PropertyPath>
-                    </Collection>
-                </Annotation>
-            </Annotations>
-            <Annotations Target="SAP__self.Container/ZRI_C_SRT_TREATY">
-                <Annotation Term="SAP__capabilities.SearchRestrictions">
-                    <Record>
-                        <PropertyValue Property="Searchable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.FilterRestrictions">
-                    <Record>
-                        <PropertyValue Property="Filterable" Bool="true"/>
-                        <PropertyValue Property="FilterExpressionRestrictions">
-                            <Collection>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="PeriodStartDate"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="processingID"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="syst"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="CreatedTreaty"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="LineOfBusiness"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="ClassOfBusiness"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="BusinessTypeNumber"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="Area"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="CreatedBy"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                                <Record>
-                                    <PropertyValue Property="Property" PropertyPath="CreationDate"/>
-                                    <PropertyValue Property="AllowedExpressions" String="SingleValue"/>
-                                </Record>
-                            </Collection>
-                        </PropertyValue>
-                        <PropertyValue Property="NonFilterableProperties">
-                            <Collection>
-                                <PropertyPath>NavigationUrl</PropertyPath>
-                            </Collection>
-                        </PropertyValue>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.SortRestrictions">
-                    <Record>
-                        <PropertyValue Property="NonSortableProperties">
-                            <Collection>
-                                <PropertyPath>NavigationUrl</PropertyPath>
-                            </Collection>
-                        </PropertyValue>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
-                    <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.DeleteRestrictions">
-                    <Record>
-                        <PropertyValue Property="Deletable" Bool="false"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.UpdateRestrictions">
-                    <Record>
-                        <PropertyValue Property="Updatable" Bool="false"/>
-                        <PropertyValue Property="QueryOptions">
-                            <Record>
-                                <PropertyValue Property="SelectSupported" Bool="true"/>
-                            </Record>
-                        </PropertyValue>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
-                </Annotation>
-            </Annotations>
-            <Annotations Target="SAP__self.Container">
-                <Annotation Term="SAP__aggregation.ApplySupported">
-                    <Record>
-                        <PropertyValue Property="Transformations">
-                            <Collection>
-                                <String>aggregate</String>
-                                <String>groupby</String>
-                                <String>filter</String>
-                            </Collection>
-                        </PropertyValue>
-                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
-                <Annotation Term="SAP__capabilities.FilterFunctions">
-                    <Collection>
-                        <String>eq</String>
-                        <String>ne</String>
-                        <String>gt</String>
-                        <String>ge</String>
-                        <String>lt</String>
-                        <String>le</String>
-                        <String>and</String>
-                        <String>or</String>
-                        <String>contains</String>
-                        <String>startswith</String>
-                        <String>endswith</String>
-                        <String>any</String>
-                        <String>all</String>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.SupportedFormats">
-                    <Collection>
-                        <String>application/json</String>
-                        <String>application/pdf</String>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__PDF.Features">
-                    <Record>
-                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
-                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
-                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
-                        <PropertyValue Property="Border" Bool="true"/>
-                        <PropertyValue Property="CoverPage" Bool="true"/>
-                        <PropertyValue Property="FitToPage" Bool="true"/>
-                        <PropertyValue Property="FontName" Bool="true"/>
-                        <PropertyValue Property="FontSize" Bool="true"/>
-                        <PropertyValue Property="Margin" Bool="true"/>
-                        <PropertyValue Property="Padding" Bool="true"/>
-                        <PropertyValue Property="Signature" Bool="true"/>
-                        <PropertyValue Property="HeaderFooter" Bool="true"/>
-                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
-                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
-                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
-            </Annotations>
-            <Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/NavigationObject">
-                <Annotation Term="SAP__UI.Hidden"/>
-            </Annotations>
-        </Schema>
-    </edmx:DataServices>
+
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm" Version="4.0">
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+</edmx:Reference>
+<edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+</edmx:Reference>
+<edmx:DataServices>
+<Schema Namespace="com.sap.gateway.srvd.zui_srt_treaty.v0001" Alias="SAP__self">
+<Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+<EntityType Name="ZRI_I_SRT_GRPID_VHType">
+<Key>
+<PropertyRef Name="GrpId"/>
+</Key>
+<Property Name="GrpId" Type="Edm.String" Nullable="false" MaxLength="10"/>
+<Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="40"/>
+</EntityType>
+<EntityType Name="ZRI_C_SRT_TREATYType">
+<Key>
+<PropertyRef Name="TreatyNumber"/>
+</Key>
+<Property Name="TreatyNumber" Type="Edm.String" Nullable="false" MaxLength="20"/>
+<Property Name="PeriodStartDate" Type="Edm.Date"/>
+<Property Name="SectionNumber" Type="Edm.String" Nullable="false" MaxLength="4"/>
+<Property Name="processingID" Type="Edm.String" Nullable="false" MaxLength="20"/>
+<Property Name="syst" Type="Edm.String" Nullable="false" MaxLength="10"/>
+<Property Name="CreatedTreaty" Type="Edm.String" Nullable="false" MaxLength="20"/>
+<Property Name="LineOfBusiness" Type="Edm.String" Nullable="false" MaxLength="24"/>
+<Property Name="ClassOfBusiness" Type="Edm.String" Nullable="false" MaxLength="24"/>
+<Property Name="BusinessTypeNumber" Type="Edm.String" Nullable="false" MaxLength="3"/>
+<Property Name="Area" Type="Edm.String" Nullable="false" MaxLength="24"/>
+<Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+<Property Name="CreationDate" Type="Edm.Date"/>
+<Property Name="ChangedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+<Property Name="NavigationObject" Type="Edm.String" Nullable="false" MaxLength="6"/>
+<Property Name="NavigationKey" Type="Edm.String" Nullable="false" MaxLength="20"/>
+<Property Name="NavigationUrl" Type="Edm.String" Nullable="false" MaxLength="500"/>
+</EntityType>
+<EntityContainer Name="Container">
+<EntitySet Name="ZRI_C_SRT_TREATY" EntityType="com.sap.gateway.srvd.zui_srt_treaty.v0001.ZRI_C_SRT_TREATYType"/>
+<EntitySet Name="ZRI_I_SRT_GRPID_VH" EntityType="com.sap.gateway.srvd.zui_srt_treaty.v0001.ZRI_I_SRT_GRPID_VHType"/>
+</EntityContainer>
+<Annotations Target="SAP__self.ZRI_I_SRT_GRPID_VHType/Description">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Label" String="Group ID Description"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_I_SRT_GRPID_VHType">
+<Annotation Term="SAP__common.Label" String="SRT - GRP ID VH"/>
+</Annotations>
+<Annotations Target="SAP__self.Container/ZRI_I_SRT_GRPID_VH">
+<Annotation Term="SAP__capabilities.SearchRestrictions">
+<Record>
+<PropertyValue Property="Searchable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.InsertRestrictions">
+<Record>
+<PropertyValue Property="Insertable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.DeleteRestrictions">
+<Record>
+<PropertyValue Property="Deletable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.UpdateRestrictions">
+<Record>
+<PropertyValue Property="Updatable" Bool="false"/>
+<PropertyValue Property="QueryOptions">
+<Record>
+<PropertyValue Property="SelectSupported" Bool="true"/>
+</Record>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__core.OptimisticConcurrency">
+<Collection/>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/TreatyNumber">
+<Annotation Term="SAP__common.Label" String="Treaty Number"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/zri_i_srt_vtgnr_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.treatynumber';o=LOCAL/$metadata</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__common.Heading" String="Treaty Number"/>
+<Annotation Term="SAP__common.QuickInfo" String="Treaty Number"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/PeriodStartDate">
+<Annotation Term="SAP__common.Label" String="Period Start Date"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/processingID">
+<Annotation Term="SAP__common.Label" String="Process Ref ID"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/syst">
+<Annotation Term="SAP__common.Label" String="Target System"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="System from which message comes"/>
+<Annotation Term="SAP__common.QuickInfo" String="Logical system from which message originates"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/CreatedTreaty">
+<Annotation Term="SAP__common.Label" String="Target Treaty Number"/>
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__common.Heading" String="Target Treaty Number"/>
+<Annotation Term="SAP__common.QuickInfo" String="Target Treaty Number"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/LineOfBusiness">
+<Annotation Term="SAP__common.Label" String="Line of Business"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/zri_i_srt_lob_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.lineofbusiness';o=LOCAL/$metadata</String>
+</Collection>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/ClassOfBusiness">
+<Annotation Term="SAP__common.Label" String="Class of Business"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/zri_i_srt_cob_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.classofbusiness';o=LOCAL/$metadata</String>
+</Collection>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/BusinessTypeNumber">
+<Annotation Term="SAP__common.Label" String="Business Type"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/zri_i_srt_gartnr_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.businesstypenumber';o=LOCAL/$metadata</String>
+</Collection>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/Area">
+<Annotation Term="SAP__common.Label" String="Area"/>
+<Annotation Term="SAP__common.ValueListReferences">
+<Collection>
+<String>../../../../srvd_f4/sap/zri_i_srt_area_vh/0001;ps='srvd-zui_srt_treaty-0001';va='com.sap.gateway.srvd.zui_srt_treaty.v0001.et-zri_c_srt_treaty.area';o=LOCAL/$metadata</String>
+</Collection>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/CreatedBy">
+<Annotation Term="SAP__common.Label" String="Created By"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/CreationDate">
+<Annotation Term="SAP__common.Label" String="Creation Date"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/NavigationKey">
+<Annotation Term="SAP__common.IsUpperCase"/>
+<Annotation Term="SAP__UI.Hidden"/>
+<Annotation Term="SAP__common.Label" String="Target Treaty Number"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType">
+<Annotation Term="SAP__common.Label" String="SRT - TREATY"/>
+<Annotation Term="SAP__UI.Facets">
+<Collection>
+<Record Type="SAP__UI.ReferenceFacet">
+<PropertyValue Property="Label" String="Treaty Details"/>
+<PropertyValue Property="ID" String="TreatyDetails"/>
+<PropertyValue Property="Target" AnnotationPath="@SAP__UI.Identification"/>
+</Record>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__UI.HeaderInfo">
+<Record>
+<PropertyValue Property="TypeName" String="Treaty"/>
+<PropertyValue Property="TypeNamePlural" String="Treaty's List"/>
+<PropertyValue Property="Title">
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Label" String="Treaty Number"/>
+<PropertyValue Property="Value" String="">
+<Annotation Term="SAP__core.Messages">
+<Collection>
+<Record>
+<PropertyValue Property="code" String="SADL_GW_EXP_VOCAN-001"/>
+<PropertyValue Property="message" String="Property 'vtgnr' of annotation 'UI.HEADERINFO.TITLE' in proj./view 'ZRI_C_SRT_TREATY' not found"/>
+<PropertyValue Property="severity" String="error"/>
+</Record>
+</Collection>
+</Annotation>
+</PropertyValue>
+</Record>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__UI.Identification">
+<Collection>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="TreatyNumber"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="processingID"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="syst"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreatedTreaty"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="PeriodStartDate"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="LineOfBusiness"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="ClassOfBusiness"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="Area"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="BusinessTypeNumber"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreatedBy"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreationDate"/>
+</Record>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__UI.LineItem">
+<Collection>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="TreatyNumber"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="processingID"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="syst"/>
+</Record>
+<Record Type="SAP__UI.DataFieldWithUrl">
+<PropertyValue Property="Label" String="Target Treaty Number"/>
+<PropertyValue Property="Value" Path="CreatedTreaty"/>
+<PropertyValue Property="Url" Path="NavigationUrl"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="PeriodStartDate"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="LineOfBusiness"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="ClassOfBusiness"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="Area"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="BusinessTypeNumber"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreatedBy"/>
+</Record>
+<Record Type="SAP__UI.DataField">
+<PropertyValue Property="Value" Path="CreationDate"/>
+</Record>
+<Record Type="SAP__UI.DataFieldForAction">
+<PropertyValue Property="Label" String="Copy Again"/>
+<PropertyValue Property="Action" String="">
+<Annotation Term="SAP__core.Messages">
+<Collection>
+<Record>
+<PropertyValue Property="message" String="ERROR: Mandatory Value for Action not found"/>
+<PropertyValue Property="severity" String="error"/>
+</Record>
+</Collection>
+</Annotation>
+</PropertyValue>
+<PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/ChangeSet"/>
+</Record>
+<Record Type="SAP__UI.DataFieldForAction">
+<PropertyValue Property="Label" String="Copy/Update"/>
+<PropertyValue Property="Action" String="">
+<Annotation Term="SAP__core.Messages">
+<Collection>
+<Record>
+<PropertyValue Property="message" String="ERROR: Mandatory Value for Action not found"/>
+<PropertyValue Property="severity" String="error"/>
+</Record>
+</Collection>
+</Annotation>
+</PropertyValue>
+<PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/ChangeSet"/>
+</Record>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__UI.SelectionFields">
+<Collection>
+<PropertyPath>TreatyNumber</PropertyPath>
+<PropertyPath>PeriodStartDate</PropertyPath>
+<PropertyPath>LineOfBusiness</PropertyPath>
+<PropertyPath>ClassOfBusiness</PropertyPath>
+<PropertyPath>Area</PropertyPath>
+<PropertyPath>BusinessTypeNumber</PropertyPath>
+<PropertyPath>CreatedBy</PropertyPath>
+<PropertyPath>CreationDate</PropertyPath>
+<PropertyPath>processingID</PropertyPath>
+</Collection>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.Container/ZRI_C_SRT_TREATY">
+<Annotation Term="SAP__capabilities.SearchRestrictions">
+<Record>
+<PropertyValue Property="Searchable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.FilterRestrictions">
+<Record>
+<PropertyValue Property="Filterable" Bool="true"/>
+<PropertyValue Property="FilterExpressionRestrictions">
+<Collection>
+<Record>
+<PropertyValue Property="Property" PropertyPath="PeriodStartDate"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="processingID"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="syst"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="CreatedTreaty"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="LineOfBusiness"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="ClassOfBusiness"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="BusinessTypeNumber"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="Area"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="CreatedBy"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+<Record>
+<PropertyValue Property="Property" PropertyPath="CreationDate"/>
+<PropertyValue Property="AllowedExpressions" String="SingleValue"/>
+</Record>
+</Collection>
+</PropertyValue>
+<PropertyValue Property="NonFilterableProperties">
+<Collection>
+<PropertyPath>NavigationUrl</PropertyPath>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.SortRestrictions">
+<Record>
+<PropertyValue Property="NonSortableProperties">
+<Collection>
+<PropertyPath>NavigationUrl</PropertyPath>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.InsertRestrictions">
+<Record>
+<PropertyValue Property="Insertable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.DeleteRestrictions">
+<Record>
+<PropertyValue Property="Deletable" Bool="false"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.UpdateRestrictions">
+<Record>
+<PropertyValue Property="Updatable" Bool="false"/>
+<PropertyValue Property="QueryOptions">
+<Record>
+<PropertyValue Property="SelectSupported" Bool="true"/>
+</Record>
+</PropertyValue>
+</Record>
+</Annotation>
+<Annotation Term="SAP__core.OptimisticConcurrency">
+<Collection/>
+</Annotation>
+</Annotations>
+<Annotations Target="SAP__self.Container">
+<Annotation Term="SAP__aggregation.ApplySupported">
+<Record>
+<PropertyValue Property="Transformations">
+<Collection>
+<String>aggregate</String>
+<String>groupby</String>
+<String>filter</String>
+</Collection>
+</PropertyValue>
+<PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+<Annotation Term="SAP__capabilities.FilterFunctions">
+<Collection>
+<String>eq</String>
+<String>ne</String>
+<String>gt</String>
+<String>ge</String>
+<String>lt</String>
+<String>le</String>
+<String>and</String>
+<String>or</String>
+<String>contains</String>
+<String>startswith</String>
+<String>endswith</String>
+<String>any</String>
+<String>all</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__capabilities.SupportedFormats">
+<Collection>
+<String>application/json</String>
+<String>application/pdf</String>
+</Collection>
+</Annotation>
+<Annotation Term="SAP__PDF.Features">
+<Record>
+<PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+<PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+<PropertyValue Property="ArchiveFormat" Bool="true"/>
+<PropertyValue Property="Border" Bool="true"/>
+<PropertyValue Property="CoverPage" Bool="true"/>
+<PropertyValue Property="FitToPage" Bool="true"/>
+<PropertyValue Property="FontName" Bool="true"/>
+<PropertyValue Property="FontSize" Bool="true"/>
+<PropertyValue Property="Margin" Bool="true"/>
+<PropertyValue Property="Padding" Bool="true"/>
+<PropertyValue Property="Signature" Bool="true"/>
+<PropertyValue Property="HeaderFooter" Bool="true"/>
+<PropertyValue Property="ResultSizeDefault" Int="20000"/>
+<PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+</Record>
+</Annotation>
+<Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+<Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_C_SRT_TREATYType/NavigationObject">
+<Annotation Term="SAP__UI.Hidden"/>
+</Annotations>
+<Annotations Target="SAP__self.ZRI_I_SRT_GRPID_VHType/GrpId">
+<Annotation Term="SAP__common.Label" String="GRP - ID"/>
+<Annotation Term="SAP__common.Heading" String="GROUP - ID"/>
+</Annotations>
+</Schema>
+</edmx:DataServices>
 </edmx:Edmx>
