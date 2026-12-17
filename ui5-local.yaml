@@ -89,6 +89,10 @@ server:
             url: http://mgss81a.aws.msg.de:44300
             client: '800'
             destination: T30onPrem
+          - path: /sap/opu/odata/sap/ZGS_SRT_LIFE_SRV/
+            url: http://mgss81a.aws.msg.de:44300
+            client: '800'
+            destination: T30onPrem
     - name: sap-fe-mockserver
       beforeMiddleware: csp
       configuration:
@@ -153,6 +157,10 @@ server:
           - urlPath: /sap/opu/odata4/sap/zui_srt_lrm/srvd/sap/zui_srt_lrm/0001
             metadataPath: ./webapp/localService/zui_srt_lrm/metadata.xml
             mockdataPath: ./webapp/localService/zui_srt_lrm/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZGS_SRT_LIFE_SRV
+            metadataPath: ./webapp/localService/ZGS_SRT_LIFE_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/ZGS_SRT_LIFE_SRV/data
             generateMockData: true
         annotations:
           - localPath: ./webapp/localService/mainService/ZRI_SB_DATA_VAN.xml

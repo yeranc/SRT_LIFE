@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZGS_SRT_LIFE_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="CopyObject" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="iv_rfc"/>
+                    <PropertyRef Name="iv_grp_id"/>
+                    <PropertyRef Name="iv_rip_from"/>
+                    <PropertyRef Name="iv_rip_to"/>
+                    <PropertyRef Name="iv_copy_again"/>
+                    <PropertyRef Name="iv_copy_with"/>
+                    <PropertyRef Name="process_id"/>
+                    <PropertyRef Name="iv_is_bp_req"/>
+                    <PropertyRef Name="iv_is_tty_req"/>
+                    <PropertyRef Name="iv_is_acc_req"/>
+                    <PropertyRef Name="iv_is_lrm_req"/>
+                    <PropertyRef Name="iv_is_rip_req"/>
+                </Key>
+                <Property Name="iv_rfc" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="RFC" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_grp_id" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="GRP ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_rip_from" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="RIP FROM" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_rip_to" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="RIP TO" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_copy_again" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="COPY AGAIN" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_copy_with" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="COPY_WITH" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="process_id" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="PROCESS_ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_is_bp_req" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="IS BP REQ" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_is_tty_req" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="IS TTY REQ" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_is_acc_req" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="IS ACC REQ" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_is_lrm_req" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="IS LRM REQ" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="iv_is_rip_req" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="IS RIP REQ" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="ProcessLog" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ObjectType"/>
+                    <PropertyRef Name="Guid"/>
+                    <PropertyRef Name="ProcessingId"/>
+                </Key>
+                <Property Name="ObjectType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Object Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Guid" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Object Guid" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProcessingId" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Process Ref ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Message Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Id" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Message Class" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Numberr" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Message Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TargetNumber" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Target Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RootSourceNumber" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Root Source Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SourceNumber" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Source Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Message" Type="Edm.String" MaxLength="220" sap:unicode="false" sap:label="Message" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Systemm" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Target System" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZGS_SRT_LIFE_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="CopyObjectSet" EntityType="ZGS_SRT_LIFE_SRV.CopyObject" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ProcessLogSet" EntityType="ZGS_SRT_LIFE_SRV.ProcessLog" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="https://mgss81a.aws.msg.de:44300/sap/opu/odata/sap/ZGS_SRT_LIFE_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://mgss81a.aws.msg.de:44300/sap/opu/odata/sap/ZGS_SRT_LIFE_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

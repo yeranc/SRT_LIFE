@@ -219,6 +219,15 @@
           "localUri": "localService/zui_srt_lrm/metadata.xml",
           "odataVersion": "4.0"
         }
+      },
+      "ZGS_SRT_LIFE_SRV": {
+        "uri": "/sap/opu/odata/sap/ZGS_SRT_LIFE_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/ZGS_SRT_LIFE_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
       }
     }
   },
@@ -274,6 +283,11 @@
       },
       "ZGS_SRT_SRV": {
         "dataSource": "ZGS_SRT_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "ZGS_SRT_LIFE_SRV": {
+        "dataSource": "ZGS_SRT_LIFE_SRV",
         "preload": true,
         "settings": {}
       },
