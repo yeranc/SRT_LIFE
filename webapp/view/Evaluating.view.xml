@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="srt.app.controller.Evaluating"
+    controllerName="srt.life.controller.Evaluating"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
     <Page id="evaluatingPage"

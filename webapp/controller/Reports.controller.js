@@ -5,7 +5,7 @@ sap.ui.define([
 ], function (Controller, JSONModel, MessageToast) {
     "use strict";
 
-    return Controller.extend("srt.app.controller.Reports", {
+    return Controller.extend("srt.life.controller.Reports", {
 
         onInit: function () {
             this._loadSampleData();

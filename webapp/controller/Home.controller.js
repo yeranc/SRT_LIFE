@@ -3,12 +3,12 @@ sap.ui.define([
 ], function (Controller) {
     "use strict";
 
-    return Controller.extend("srt.app.controller.Home", {
+    return Controller.extend("srt.life.controller.Home", {
 
         onInit: function () {
             // Nothing to load yet - Home page is fully static.
             this.byId("heroImage").setSrc(
-                sap.ui.require.toUrl("srt/app/images/hero-background.png")
+                sap.ui.require.toUrl("srt/life/images/hero-background.png")
             );
         },
 

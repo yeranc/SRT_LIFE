@@ -1,0 +1,698 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.zui_srt_vh.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="ZRI_I_SRT_RIP_VHType">
+                <Key>
+                    <PropertyRef Name="RIPNumber"/>
+                </Key>
+                <Property Name="RIPNumber" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="rvonrbez" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="ernam" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="erdat" Type="Edm.Date"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_ABRNR_VHType">
+                <Key>
+                    <PropertyRef Name="AccountNumber"/>
+                </Key>
+                <Property Name="AccountNumber" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="abrbez" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="baustein" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="vtgnr" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="bukrs" Type="Edm.String" Nullable="false" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_VTGNR_VHType">
+                <Key>
+                    <PropertyRef Name="vtgnr"/>
+                </Key>
+                <Property Name="vtgnr" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="vtgbez" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="bukrs" Type="Edm.String" Nullable="false" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_GRPID_VHType">
+                <Key>
+                    <PropertyRef Name="GrpId"/>
+                </Key>
+                <Property Name="GrpId" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_COB_VHType">
+                <Key>
+                    <PropertyRef Name="brchnr"/>
+                </Key>
+                <Property Name="brchnr" Type="Edm.String" Nullable="false" MaxLength="24"/>
+                <Property Name="nodebez" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_LRM_VHType">
+                <Key>
+                    <PropertyRef Name="Polid"/>
+                </Key>
+                <Property Name="Polid" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="Polno" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="Cedent" Type="Edm.String" Nullable="false" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_RFC_VHType">
+                <Key>
+                    <PropertyRef Name="rfcdest"/>
+                </Key>
+                <Property Name="rfcdest" Type="Edm.String" Nullable="false" MaxLength="32"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_GARTNR_VHType">
+                <Key>
+                    <PropertyRef Name="gartnr"/>
+                </Key>
+                <Property Name="gartnr" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="gartbez" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_LOB_VHType">
+                <Key>
+                    <PropertyRef Name="LossOfBusiness"/>
+                </Key>
+                <Property Name="LossOfBusiness" Type="Edm.String" Nullable="false" MaxLength="24"/>
+                <Property Name="NameOfLOB" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_BP_VHType">
+                <Key>
+                    <PropertyRef Name="Partner"/>
+                </Key>
+                <Property Name="Partner" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="ZRI_I_SRT_AREA_VHType">
+                <Key>
+                    <PropertyRef Name="Area"/>
+                </Key>
+                <Property Name="Area" Type="Edm.String" Nullable="false" MaxLength="24"/>
+                <Property Name="AreaName" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
+            <EntityContainer Name="Container">
+                <EntitySet Name="ZRI_I_SRT_ABRNR_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_ABRNR_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_AREA_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_AREA_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_BP_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_BP_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_COB_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_COB_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_GARTNR_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_GARTNR_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_GRPID_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_GRPID_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_LOB_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_LOB_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_LRM_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_LRM_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_RFC_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_RFC_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_RIP_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_RIP_VHType"/>
+                <EntitySet Name="ZRI_I_SRT_VTGNR_VH" EntityType="com.sap.gateway.srvd.zui_srt_vh.v0001.ZRI_I_SRT_VTGNR_VHType"/>
+            </EntityContainer>
+            <Annotations Target="SAP__self.ZRI_I_SRT_RIP_VHType/RIPNumber">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="RIP"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reinsurance Program Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_RIP_VHType/ernam">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Created By"/>
+                <Annotation Term="SAP__common.Heading" String="Name of Administrator"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Administrator"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_RIP_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - RIP VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_RIP_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_ABRNR_VHType/AccountNumber">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Account Number"/>
+                <Annotation Term="SAP__common.Heading" String="Account No."/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_ABRNR_VHType/baustein">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Module"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Module That Created the Account"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_ABRNR_VHType/vtgnr">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Treaty Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_ABRNR_VHType/bukrs">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_ABRNR_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - ABRNR VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_ABRNR_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_VTGNR_VHType/vtgnr">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Treaty Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_VTGNR_VHType/bukrs">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_VTGNR_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - VTGNR VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_VTGNR_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_GRPID_VHType/Description">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Group ID Description"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_GRPID_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - GRP ID VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_GRPID_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_COB_VHType/brchnr">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="CoB Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Class of Business"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_COB_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - COB VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_COB_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_LRM_VHType/Polno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Pol./Appl. Number"/>
+                <Annotation Term="SAP__common.Heading" String="Policy/Application Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Policy/Application Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_LRM_VHType/Cedent">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Cedent"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_LRM_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - LRM VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_LRM_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_RFC_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - RFC VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_RFC_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_GARTNR_VHType/gartnr">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Business Type Number"/>
+                <Annotation Term="SAP__common.Heading" String="Business Type"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Business Type No."/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_GARTNR_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - GARTNR VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_GARTNR_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_LOB_VHType/LossOfBusiness">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Line of Business"/>
+                <Annotation Term="SAP__common.Heading" String="LoB"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Line of Business (LoB)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_LOB_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - LOB VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_LOB_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_BP_VHType/Partner">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Business Partner"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Business Partner Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_BP_VHType/Type">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="BP Category"/>
+                <Annotation Term="SAP__common.Heading" String="BPC"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Business Partner Category"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_BP_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - BP VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_BP_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_AREA_VHType/Area">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Area"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Area Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_AREA_VHType">
+                <Annotation Term="SAP__common.Label" String="SRT - AREA VH"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZRI_I_SRT_AREA_VH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_RIP_VHType/rvonrbez">
+                <Annotation Term="SAP__common.Label" String="Name of RI Program"/>
+                <Annotation Term="SAP__common.Heading" String="Name of Reinsurance Program"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reinsurance Program (Long Name)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_RIP_VHType/erdat">
+                <Annotation Term="SAP__common.Label" String="Created On"/>
+                <Annotation Term="SAP__common.Heading" String="Created"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Date on Which the Record Was Added"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_ABRNR_VHType/abrbez">
+                <Annotation Term="SAP__common.Label" String="Account Name"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_VTGNR_VHType/vtgbez">
+                <Annotation Term="SAP__common.Label" String="Treaty Name"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_GRPID_VHType/GrpId">
+                <Annotation Term="SAP__common.Label" String="GRP - ID"/>
+                <Annotation Term="SAP__common.Heading" String="GROUP - ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_COB_VHType/nodebez">
+                <Annotation Term="SAP__common.Label" String="Name"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_LRM_VHType/Polid">
+                <Annotation Term="SAP__common.Label" String="Policy ID"/>
+                <Annotation Term="SAP__common.Heading" String="GUID of a Policy"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_RFC_VHType/rfcdest">
+                <Annotation Term="SAP__common.Label" String="RFC Destination"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Logical destination (specified in function call)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_GARTNR_VHType/gartbez">
+                <Annotation Term="SAP__common.Label" String="Bus. Type Name"/>
+                <Annotation Term="SAP__common.Heading" String="Name of Business Type"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Business Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_LOB_VHType/NameOfLOB">
+                <Annotation Term="SAP__common.Label" String="Name"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZRI_I_SRT_AREA_VHType/AreaName">
+                <Annotation Term="SAP__common.Label" String="Name"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

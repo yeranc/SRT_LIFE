@@ -47,14 +47,14 @@ sap.ui.define([
     // add next to the other constants
     var PROCESS_LOG_PAGE_SIZE = 200;
     var SELECTION_FRAGMENTS = {
-        B: "srt.app.view.fragments.Partner",
-        T: "srt.app.view.fragments.Treaty",
-        A: "srt.app.view.fragments.Account",
-        RIP: "srt.app.view.fragments.Rip",
-        TCR: "srt.app.view.fragments.Tcr",
-        RAM: "srt.app.view.fragments.Ram",
-        L: "srt.app.view.fragments.Loss",
-        LRM: "srt.app.view.fragments.Lrm"
+        B: "srt.life.view.fragments.Partner",
+        T: "srt.life.view.fragments.Treaty",
+        A: "srt.life.view.fragments.Account",
+        RIP: "srt.life.view.fragments.Rip",
+        TCR: "srt.life.view.fragments.Tcr",
+        RAM: "srt.life.view.fragments.Ram",
+        L: "srt.life.view.fragments.Loss",
+        LRM: "srt.life.view.fragments.Lrm"
     };
 
     // Dependent objects sent with the execution call: [wizard flag, backend parameter]
@@ -342,7 +342,7 @@ sap.ui.define([
         }
     };
 
-    return Controller.extend("srt.app.controller.SelectiveRefresh", {
+    return Controller.extend("srt.life.controller.SelectiveRefresh", {
 
         // =========================================================
         // LIFECYCLE
@@ -558,7 +558,7 @@ sap.ui.define([
             if (!this._pResultTable) {
 
                 this._pResultTable = this.loadFragment({
-                    name: "srt.app.view.fragments.ResultTable",
+                    name: "srt.life.view.fragments.ResultTable",
                     id: this.getView().getId() + "--resultTableFragment"
                 }).then(function (oTable) {
 
@@ -1778,6 +1778,9 @@ sap.ui.define([
                 property: "ZRI_C_SRT_TREATY/TreatyNumber"
             });
         },
+        onLRMValueHelp:function(){
+
+        },
 
 
         onTCRValueHelp: function () {
@@ -1829,7 +1832,7 @@ sap.ui.define([
                 var oModel = this.getView().getModel("ZRI_SB_ACC_DATA");
 
                 this._pAccountVHD = this.loadFragment({
-                    name: "srt.app.view.fragments.AccountValueHelp"
+                    name: "srt.life.view.fragments.AccountValueHelp"
                 }).then(function (oVHD) {
 
                     return oVHD.getTableAsync().then(function (oTable) {
@@ -1924,7 +1927,7 @@ sap.ui.define([
 
             if (!this._pAccountCopyWithDialog) {
                 this._pAccountCopyWithDialog = this.loadFragment({
-                    name: "srt.app.view.fragments.AccountCopyWith"
+                    name: "srt.life.view.fragments.AccountCopyWith"
                 });
             }
 
@@ -2210,7 +2213,7 @@ sap.ui.define([
 
             if (!this._pProcessLogDialog) {
                 this._pProcessLogDialog = this.loadFragment({
-                    name: "srt.app.view.fragments.ProcessLog"
+                    name: "srt.life.view.fragments.ProcessLog"
                 });
             }
 

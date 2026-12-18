@@ -1,7 +1,7 @@
 {
   "_version": "1.59.0",
   "sap.app": {
-    "id": "srt.app",
+    "id": "srt.life",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
@@ -228,6 +228,15 @@
           "localUri": "localService/ZGS_SRT_LIFE_SRV/metadata.xml",
           "odataVersion": "2.0"
         }
+      },
+      "zui_srt_vh": {
+        "uri": "/sap/opu/odata4/sap/zui_srt_vh/srvd/sap/zui_srt_vh/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/zui_srt_vh/metadata.xml",
+          "odataVersion": "4.0"
+        }
       }
     }
   },
@@ -245,7 +254,7 @@
   },
   "sap.ui5": {
     "rootView": {
-      "viewName": "srt.app.view.App",
+      "viewName": "srt.life.view.App",
       "type": "XML",
       "id": "app"
     },
@@ -270,7 +279,7 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "srt.app.i18n.i18n"
+          "bundleName": "srt.life.i18n.i18n"
         }
       },
       "": {
@@ -375,6 +384,15 @@
           "autoExpandSelect": true,
           "earlyRequests": true
         }
+      },
+      "zui_srt_vh": {
+        "dataSource": "zui_srt_vh",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
       }
     },
     "resources": {
@@ -388,7 +406,7 @@
       "config": {
         "routerClass": "sap.m.routing.Router",
         "viewType": "XML",
-        "viewPath": "srt.app.view",
+        "viewPath": "srt.life.view",
         "controlId": "app",
         "controlAggregation": "pages",
         "transition": "slide",

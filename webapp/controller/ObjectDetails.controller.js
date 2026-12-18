@@ -7,7 +7,7 @@ sap.ui.define([
     "use strict";
 
     return Controller.extend(
-        "srt.app.controller.ObjectDetails",
+        "srt.life.controller.ObjectDetails",
         {
             onInit: function () {
                 this.getView().setModel(

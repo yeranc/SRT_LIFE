@@ -4,7 +4,7 @@ sap.ui.define([
 ], function (Controller, MessageToast) {
     "use strict";
 
-    return Controller.extend("srt.app.controller.EvaluatingUpload", {
+    return Controller.extend("srt.life.controller.EvaluatingUpload", {
 
         onInit: function () {
             this._sFileName = null;

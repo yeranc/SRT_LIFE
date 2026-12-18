@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="srt.app.controller.App"
+    controllerName="srt.life.controller.App"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     displayBlock="true">

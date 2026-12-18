@@ -6,7 +6,7 @@ sap.ui.define([
 ], function (Controller, JSONModel, Filter, FilterOperator) {
     "use strict";
 
-    return Controller.extend("srt.app.controller.Evaluating", {
+    return Controller.extend("srt.life.controller.Evaluating", {
 
         onInit: function () {
             // ------------------------------------------------------------------

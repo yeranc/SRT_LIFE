@@ -3,7 +3,7 @@ sap.ui.define([
 ], function (Controller) {
     "use strict";
 
-    return Controller.extend("srt.app.controller.App", {
+    return Controller.extend("srt.life.controller.App", {
         // The App view is only a shell (a sap.m.App control) that hosts
         // all other pages via routing. No logic is needed here.
         onInit: function () {}

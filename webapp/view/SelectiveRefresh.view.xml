@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="srt.app.controller.SelectiveRefresh"
+    controllerName="srt.life.controller.SelectiveRefresh"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"

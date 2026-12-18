@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="srt.app.controller.EvaluatingUpload"
+    controllerName="srt.life.controller.EvaluatingUpload"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:u="sap.ui.unified"
     xmlns="sap.m">

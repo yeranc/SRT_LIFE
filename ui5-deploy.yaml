@@ -18,10 +18,10 @@ builder:
           url: http://mgss81a.aws.msg.de:44300
           client: '800'
         app:
-          name: ZSRT
-          description: RIP Deploy
-          package: ZRI_SR_TOOL
-          transport: 'T30K902680'
+          name: ZSRT_LIFE
+          description: SRT_Life
+          package: ZRI_SRT_LIFE
+          transport: 'T30K902861'
         exclude:
           - /test/
           - /localService/

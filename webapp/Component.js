@@ -1,10 +1,10 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
-    "srt/app/model/models"
+    "srt/life/model/models"
 ], (UIComponent, models) => {
     "use strict";
 
-    return UIComponent.extend("srt.app.Component", {
+    return UIComponent.extend("srt.life.Component", {
 
         metadata: {
             manifest: "json",
