@@ -1778,10 +1778,170 @@ sap.ui.define([
                 property: "ZRI_C_SRT_TREATY/TreatyNumber"
             });
         },
-        onLRMValueHelp:function(){
+onLRMPolicyValueHelp: function () {
+    var oModel = this.getOwnerComponent().getModel("zui_srt_vh");
 
-        },
+    if (!oModel) {
+        MessageToast.show("Value help model is not available.");
+        return;
+    }
 
+    if (!this._oLRMPolicyValueHelp) {
+        this._oLRMPolicyValueHelp = new TableSelectDialog({
+            title: "Select LRM Policy",
+            noDataText: "No LRM policies found",
+
+            columns: [
+                new Column({ header: new Text({ text: "Policy ID" }) }),
+                new Column({ header: new Text({ text: "Policy Number" }) }),
+                new Column({ header: new Text({ text: "Cedent" }) })
+            ],
+
+            items: {
+                path: "zui_srt_vh>/ZRI_I_SRT_LRM_VH",
+                template: new ColumnListItem({
+                    cells: [
+                        new Text({ text: "{zui_srt_vh>Polid}" }),
+                        new Text({ text: "{zui_srt_vh>Polno}" }),
+                        new Text({ text: "{zui_srt_vh>Cedent}" })
+                    ]
+                })
+            },
+
+            search: function (oEvent) {
+                var sQuery = oEvent.getParameter("value") || "";
+                var oBinding = oEvent.getSource().getBinding("items");
+
+                if (!oBinding) {
+                    return;
+                }
+
+                if (!sQuery.trim()) {
+                    oBinding.filter([]);
+                    return;
+                }
+
+                oBinding.filter([
+                    new Filter({
+                        filters: [
+                            new Filter("Polno", FilterOperator.Contains, sQuery),
+                            new Filter("Cedent", FilterOperator.Contains, sQuery)
+                        ],
+                        and: false
+                    })
+                ]);
+            },
+
+            confirm: function (oEvent) {
+                var oSelectedItem = oEvent.getParameter("selectedItem");
+
+                if (!oSelectedItem) {
+                    return;
+                }
+
+                var oData = oSelectedItem
+                    .getBindingContext("zui_srt_vh")
+                    .getObject();
+
+                var oWizardModel = this._getWizardModel();
+
+                oWizardModel.setProperty("/lrmPolicyId", oData.Polid || "");
+                oWizardModel.setProperty("/lrmPolicyNumber", oData.Polno || "");
+                oWizardModel.setProperty("/lrmCedent", oData.Cedent || "");
+            }.bind(this)
+        });
+
+        this._oLRMPolicyValueHelp.setModel(oModel, "zui_srt_vh");
+        this.getView().addDependent(this._oLRMPolicyValueHelp);
+    }
+
+    this._oLRMPolicyValueHelp.open();
+},
+onLRMTreatyValueHelp: function () {
+    var oModel = this.getOwnerComponent().getModel("zui_srt_vh");
+
+    if (!oModel) {
+        MessageToast.show("Value help model is not available.");
+        return;
+    }
+
+    if (!this._oLRMTreatyValueHelp) {
+        this._oLRMTreatyValueHelp = new TableSelectDialog({
+            title: "Select Treaty Number",
+            noDataText: "No treaties found",
+
+            columns: [
+                new Column({
+                    header: new Text({ text: "Treaty Number" })
+                }),
+                new Column({
+                    header: new Text({ text: "Treaty Description" })
+                }),
+                new Column({
+                    header: new Text({ text: "Company Code" })
+                })
+            ],
+
+            items: {
+                path: "zui_srt_vh>/ZRI_I_SRT_VTGNR_VH",
+                template: new ColumnListItem({
+                    cells: [
+                        new Text({ text: "{zui_srt_vh>vtgnr}" }),
+                        new Text({ text: "{zui_srt_vh>vtgbez}" }),
+                        new Text({ text: "{zui_srt_vh>bukrs}" })
+                    ]
+                })
+            },
+
+            search: function (oEvent) {
+                var sQuery = oEvent.getParameter("value") || "";
+                var oBinding = oEvent.getSource().getBinding("items");
+
+                if (!oBinding) {
+                    return;
+                }
+
+                if (!sQuery.trim()) {
+                    oBinding.filter([]);
+                    return;
+                }
+
+                oBinding.filter([
+                    new Filter({
+                        filters: [
+                            new Filter("vtgnr", FilterOperator.Contains, sQuery),
+                            new Filter("vtgbez", FilterOperator.Contains, sQuery),
+                            new Filter("bukrs", FilterOperator.Contains, sQuery)
+                        ],
+                        and: false
+                    })
+                ]);
+            },
+
+            confirm: function (oEvent) {
+                var oSelectedItem = oEvent.getParameter("selectedItem");
+
+                if (!oSelectedItem) {
+                    return;
+                }
+
+                var oData = oSelectedItem
+                    .getBindingContext("zui_srt_vh")
+                    .getObject();
+
+                this._getWizardModel().setProperty(
+                    "/lrmTreatyNumber",
+                    oData.vtgnr || ""
+                );
+            }.bind(this)
+        });
+
+        this._oLRMTreatyValueHelp.setModel(oModel, "zui_srt_vh");
+        this.getView().addDependent(this._oLRMTreatyValueHelp);
+    }
+
+    this._oLRMTreatyValueHelp.open();
+},
 
         onTCRValueHelp: function () {
             this._openRangeValueHelp({

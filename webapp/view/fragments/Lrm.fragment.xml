@@ -66,7 +66,7 @@
                     value="{wizard>/lrmPolicyId}"
                     placeholder="Enter Policy ID"
                     showValueHelp="true"
-                    valueHelpRequest="onLrmValueHelp"
+                    valueHelpRequest="onLRMPolicyValueHelp"
                     submit="onLRMGo" />
             </VBox>
 
@@ -89,7 +89,6 @@
                     id="lrmProcessRefId"
                     value="{wizard>/lrmProcessRefId}"
                     placeholder="Enter Process Ref ID"
-                    showValueHelp="true"
                     valueHelpRequest="onLrmValueHelp"
                     submit="onLRMGo" />
             </VBox>
@@ -113,7 +112,6 @@
                     id="lrmCompanyCode"
                     value="{wizard>/lrmCompanyCode}"
                     placeholder="Enter Company Code"
-                    showValueHelp="true"
                     valueHelpRequest="onLrmValueHelp"
                     submit="onLRMGo" />
             </VBox>
@@ -126,7 +124,7 @@
                     value="{wizard>/lrmTreatyNumber}"
                     placeholder="Enter Treaty Number"
                     showValueHelp="true"
-                    valueHelpRequest="onLrmValueHelp"
+                    valueHelpRequest="onLRMTreatyValueHelp"
                     submit="onLRMGo" />
             </VBox>
 
@@ -137,7 +135,6 @@
                     id="lrmIdentId"
                     value="{wizard>/lrmIdentId}"
                     placeholder="Enter Ident ID"
-                    showValueHelp="true"
                     valueHelpRequest="onLrmValueHelp"
                     submit="onLRMGo" />
             </VBox>
@@ -149,7 +146,6 @@
                     id="lrmLifeId"
                     value="{wizard>/lrmLifeId}"
                     placeholder="Enter Life ID"
-                    showValueHelp="true"
                     valueHelpRequest="onLrmValueHelp"
                     submit="onLRMGo" />
             </VBox>
